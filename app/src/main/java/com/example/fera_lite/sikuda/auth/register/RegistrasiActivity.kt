@@ -3,10 +3,16 @@ package com.example.fera_lite.sikuda.auth.register
 import android.content.Intent
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
+import androidx.lifecycle.lifecycleScope
 import com.example.fera_lite.databinding.ActivityRegistrasiBinding
+import com.example.fera_lite.sikuda.data.AppDatabase
+import com.example.fera_lite.sikuda.data.entity.PenggunaEntity
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import kotlinx.coroutines.launch
 
-// [QUIZ P8 - SOAL 2] Input registrasi + validasi + SharedPreferences.
+// [QUIZ P8 - SOAL 2] Input registrasi + validasi.
+// Akun hasil registrasi disimpan ke tabel "pengguna" (Room) sebagai Admin Keanggotaan,
+// sehingga bisa dipakai login dan diubah di menu Pengaturan.
 class RegistrasiActivity : AppCompatActivity() {
     private lateinit var binding: ActivityRegistrasiBinding
 
@@ -38,18 +44,23 @@ class RegistrasiActivity : AppCompatActivity() {
                     .setPositiveButton("OK", null)
                     .show()
             } else {
-                // Materi Pertemuan 6: key-value SharedPreferences.
-                // Demo kelas saja. Password asli tidak aman disimpan plaintext di SharedPreferences.
-                val pref = getSharedPreferences("registrasi_pref", MODE_PRIVATE)
-                pref.edit()
-                    .putString("nama", nama)
-                    .putString("email", email)
-                    .putString("username", username)
-                    .putString("password", password)
-                    .putBoolean("terdaftar", true)
-                    .apply()
-                startActivity(Intent(this, RegistrasiBerhasilActivity::class.java))
-                finish()
+                // [MATERI P13 - ROOM] Simpan akun ke database memakai coroutine
+                val db = AppDatabase.getInstance(this)
+                lifecycleScope.launch {
+                    if (db.penggunaDao().cariUsername(username) != null) {
+                        MaterialAlertDialogBuilder(this@RegistrasiActivity)
+                            .setTitle("Registrasi belum berhasil")
+                            .setMessage("Username \"$username\" sudah dipakai. Gunakan username lain.")
+                            .setPositiveButton("OK", null)
+                            .show()
+                    } else {
+                        db.penggunaDao().insert(
+                            PenggunaEntity(nama = nama, email = email, username = username, password = password)
+                        )
+                        startActivity(Intent(this@RegistrasiActivity, RegistrasiBerhasilActivity::class.java))
+                        finish()
+                    }
+                }
             }
         }
     }

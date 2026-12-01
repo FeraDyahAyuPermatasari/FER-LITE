@@ -5,6 +5,8 @@ import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
 import com.example.fera_lite.databinding.ActivitySplashScreenBinding
+import com.example.fera_lite.sikuda.data.AppDatabase
+import com.example.fera_lite.sikuda.data.DataAwal
 import com.example.fera_lite.sikuda.anggota.BaseActivity
 import com.example.fera_lite.sikuda.guest.beranda.MainActivity
 import kotlinx.coroutines.delay
@@ -31,6 +33,10 @@ class SplashScreenActivity : AppCompatActivity() {
         // [MATERI P6 - SPLASH SCREEN] Langkah 1: tunda 2 detik
         lifecycleScope.launch {
             delay(2000) // simulasi pengambilan data selama 2 detik
+
+            // [MATERI P13 - ROOM] Menyiapkan database & data awal (akun admin bawaan)
+            // saat aplikasi pertama kali dibuka
+            DataAwal.isiJikaKosong(AppDatabase.getInstance(this@SplashScreenActivity))
 
             // [MATERI P6 - SPLASH SCREEN] Langkah 4:
             // Pengecekan isLogin dipindahkan ke SplashScreenActivity

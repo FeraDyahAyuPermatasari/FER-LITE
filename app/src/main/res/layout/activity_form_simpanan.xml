@@ -1,0 +1,259 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Form Transaksi Simpanan (SKPL UC05)
+     Pilih anggota, jenis (pokok / wajib / pengambilan), jumlah, tanggal dan keterangan. -->
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/putih"
+    android:fitsSystemWindows="true"
+    tools:context=".sikuda.anggota.simpanan.FormSimpananActivity">
+
+    <!-- [MATERI P5 - TOOLBAR] -->
+    <androidx.appcompat.widget.Toolbar
+        android:id="@+id/toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/putih"
+        android:minHeight="0dp"
+        android:paddingHorizontal="20dp"
+        android:paddingVertical="10dp"
+        app:contentInsetEnd="0dp"
+        app:contentInsetStart="0dp"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <FrameLayout
+                android:id="@+id/btnKembali"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:background="@drawable/bg_chip_pasif"
+                android:clickable="true"
+                android:contentDescription="@string/back"
+                android:focusable="true">
+
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:layout_gravity="center"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_arrow_back"
+                    app:tint="@color/teks_utama" />
+            </FrameLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/poppins_bold"
+                    android:id="@+id/txtJudulForm"
+                    android:text="Tambah Transaksi Simpanan"
+                    android:textColor="@color/teks_utama"
+                    android:textSize="18sp" />
+
+                <TextView
+                    android:id="@+id/txtSubjudulForm"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/poppins_regular"
+                    android:text="Simpanan pokok, wajib, atau pengambilan"
+                    android:textColor="@color/teks_muted"
+                    android:textSize="11sp" />
+            </LinearLayout>
+        </LinearLayout>
+    </androidx.appcompat.widget.Toolbar>
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintBottom_toTopOf="@+id/barTombol"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/toolbar">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="20dp"
+            android:paddingBottom="20dp">
+
+            <!-- [MATERI P10 - TEXTINPUTLAYOUT] versi dropdown untuk memilih anggota -->
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/layoutAnggota"
+                style="@style/Widget.Sikuda.TextInput.Dropdown"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:hint="Pilih anggota"
+                app:startIconDrawable="@drawable/ic_person">
+
+                <com.google.android.material.textfield.MaterialAutoCompleteTextView
+                    android:id="@+id/inputAnggota"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/poppins_regular"
+                    android:inputType="none"
+                    android:textColor="@color/teks_utama"
+                    android:textSize="14sp" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- Info saldo anggota terpilih -->
+            <TextView
+                android:id="@+id/txtSaldoInfo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_input"
+                android:fontFamily="@font/poppins_medium"
+                android:padding="12dp"
+                android:text="Pilih anggota untuk melihat saldo"
+                android:textColor="@color/hijau_sawit"
+                android:textSize="12sp" />
+
+            <TextView
+                style="@style/TextAppearance.Sikuda.JudulBagian"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="Jenis transaksi" />
+
+            <!-- [MATERI P10 - CHIP & CHIPGROUP] pilih satu jenis transaksi -->
+            <com.google.android.material.chip.ChipGroup
+                android:id="@+id/chipGroupJenis"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                app:checkedChip="@id/chipWajib"
+                app:selectionRequired="true"
+                app:singleSelection="true">
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipPokok"
+                    style="@style/Widget.Sikuda.Chip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Simpanan pokok" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipWajib"
+                    style="@style/Widget.Sikuda.Chip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Simpanan wajib" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipPengambilan"
+                    style="@style/Widget.Sikuda.Chip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Pengambilan" />
+            </com.google.android.material.chip.ChipGroup>
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/layoutJumlah"
+                style="@style/Widget.Sikuda.TextInput"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:hint="Jumlah"
+                app:prefixText="Rp "
+                app:startIconDrawable="@drawable/ic_wallet">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/inputJumlah"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/poppins_regular"
+                    android:inputType="number"
+                    android:maxLength="11"
+                    android:textColor="@color/teks_utama"
+                    android:textSize="14sp" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- [FITUR DATE PICKER] tanggal transaksi dipilih dari kalender -->
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/layoutTanggal"
+                style="@style/Widget.Sikuda.TextInput"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:hint="Tanggal transaksi"
+                app:startIconDrawable="@drawable/ic_calendar">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/inputTanggal"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:clickable="true"
+                    android:cursorVisible="false"
+                    android:focusable="false"
+                    android:fontFamily="@font/poppins_regular"
+                    android:inputType="none"
+                    android:textColor="@color/teks_utama"
+                    android:textSize="14sp" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/layoutKeterangan"
+                style="@style/Widget.Sikuda.TextInput"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:hint="Keterangan (opsional)"
+                app:startIconDrawable="@drawable/ic_file">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/inputKeterangan"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/poppins_regular"
+                    android:inputType="textCapSentences"
+                    android:maxLength="80"
+                    android:textColor="@color/teks_utama"
+                    android:textSize="14sp" />
+            </com.google.android.material.textfield.TextInputLayout>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <LinearLayout
+        android:id="@+id/barTombol"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:padding="20dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnBatal"
+            style="@style/Widget.Sikuda.Button.OutlineOranye"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Batal"
+            android:textColor="@color/teks_utama"
+            app:strokeColor="@color/garis" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnSimpan"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:layout_weight="2"
+            android:text="Simpan Transaksi" />
+    </LinearLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

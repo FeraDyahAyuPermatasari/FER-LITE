@@ -1,8 +1,7 @@
 plugins {
     alias(libs.plugins.android.application)
-    // ===== [FITUR BARU 1 - ROOM] KSP UNTUK MEMBUAT KODE DATABASE OTOMATIS =====
+    // [MATERI P13 - ROOM] KSP untuk membuat kode Room secara otomatis
     id("com.google.devtools.ksp") version "2.3.10"
-    // ===== [AKHIR FITUR BARU 1] =====
 }
 
 android {
@@ -39,10 +38,17 @@ android {
 }
 
 dependencies {
-    // ===== [FITUR BARU 1 - ROOM] DEPENDENSI ROOM 2.8.5 =====
-    implementation("androidx.room:room-runtime:2.8.5")
-    ksp("androidx.room:room-compiler:2.8.5")
-    // ===== [AKHIR FITUR BARU 1] =====
+    // [MATERI P13 - ROOM] room-runtime, room-ktx (dukungan suspend/coroutine) dan room-compiler (ksp)
+    val room_version = "2.8.5"
+    implementation("androidx.room:room-runtime:$room_version")
+    implementation("androidx.room:room-ktx:$room_version")
+    ksp("androidx.room:room-compiler:$room_version")
+    // [MATERI P11 - RECYCLERVIEW] daftar data memakai RecyclerView
+    implementation("androidx.recyclerview:recyclerview:1.3.2")
+    // [MATERI P11 - TABLAYOUT & VIEWPAGER2] tab pada halaman Verifikasi
+    implementation("androidx.viewpager2:viewpager2:1.1.0")
+    // [MATERI P10 - GRIDLAYOUT] menu cepat di Beranda
+    implementation("androidx.gridlayout:gridlayout:1.0.0")
     implementation(libs.androidx.activity.ktx)
     implementation(libs.androidx.appcompat)
     implementation(libs.androidx.constraintlayout)

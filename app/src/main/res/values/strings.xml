@@ -183,7 +183,7 @@
     <string name="nomor_4">04</string>
     <string name="nomor_5">05</string>
     <string name="label_modul">5 MODUL LAYANAN</string>
-    <string name="demo_anggota">anggota</string>
+    <string name="demo_anggota">Admin Anggota · admin / 123</string>
     <string name="demo_keuangan">keuangan</string>
     <string name="demo_pemilik">pemilik</string>
     <string name="judul_tentang">Tentang KUD</string>

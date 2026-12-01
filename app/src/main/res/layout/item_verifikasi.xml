@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- [MATERI P11 - RECYCLERVIEW] Layout satu kartu pengajuan pada Antrian Verifikasi (Figma A4) -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="12dp"
+    android:background="@drawable/bg_kartu"
+    android:clickable="true"
+    android:focusable="true"
+    android:foreground="?attr/selectableItemBackground"
+    android:orientation="vertical"
+    android:padding="14dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/txtInisial"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="@drawable/bg_avatar_oranye"
+            android:fontFamily="@font/poppins_bold"
+            android:gravity="center"
+            android:textColor="@color/oranye_tandan"
+            android:textSize="14sp"
+            tools:text="AF" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/txtNama"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:fontFamily="@font/poppins_bold"
+                android:maxLines="1"
+                android:textColor="@color/teks_utama"
+                android:textSize="14sp"
+                tools:text="Ahmad Fauzi" />
+
+            <TextView
+                android:id="@+id/txtTanggal"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/poppins_regular"
+                android:textColor="@color/teks_muted"
+                android:textSize="11sp"
+                tools:text="Diajukan 28 Jun 2026" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/txtStatus"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_badge_kuning"
+            android:fontFamily="@font/poppins_medium"
+            android:paddingHorizontal="10dp"
+            android:paddingVertical="3dp"
+            android:textColor="@color/emas_minyak"
+            android:textSize="10sp"
+            tools:text="Menunggu" />
+    </LinearLayout>
+
+    <!-- Kelengkapan 3 berkas persyaratan -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/txtBerkasKtp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_badge_hijau"
+            android:fontFamily="@font/poppins_medium"
+            android:paddingHorizontal="8dp"
+            android:paddingVertical="3dp"
+            android:textColor="@color/hijau_sawit"
+            android:textSize="10sp"
+            tools:text="✓ KTP" />
+
+        <TextView
+            android:id="@+id/txtBerkasKk"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="6dp"
+            android:background="@drawable/bg_badge_hijau"
+            android:fontFamily="@font/poppins_medium"
+            android:paddingHorizontal="8dp"
+            android:paddingVertical="3dp"
+            android:textColor="@color/hijau_sawit"
+            android:textSize="10sp"
+            tools:text="✓ KK" />
+
+        <TextView
+            android:id="@+id/txtBerkasSurat"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="6dp"
+            android:background="@drawable/bg_badge_hijau"
+            android:fontFamily="@font/poppins_medium"
+            android:paddingHorizontal="8dp"
+            android:paddingVertical="3dp"
+            android:textColor="@color/hijau_sawit"
+            android:textSize="10sp"
+            tools:text="✓ Surat" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/txtAlasan"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:background="@drawable/bg_tombol_tolak"
+        android:fontFamily="@font/poppins_regular"
+        android:padding="10dp"
+        android:textColor="@color/bahaya"
+        android:textSize="11sp"
+        android:visibility="gone"
+        tools:text="Alasan: berkas KK tidak terbaca" />
+
+    <!-- Tombol aksi hanya untuk pengajuan yang masih menunggu -->
+    <LinearLayout
+        android:id="@+id/wadahTombol"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/btnTolak"
+            android:layout_width="0dp"
+            android:layout_height="40dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_tombol_tolak"
+            android:clickable="true"
+            android:focusable="true"
+            android:fontFamily="@font/poppins_medium"
+            android:gravity="center"
+            android:text="Tolak"
+            android:textColor="@color/bahaya"
+            android:textSize="12sp" />
+
+        <TextView
+            android:id="@+id/btnTinjau"
+            android:layout_width="0dp"
+            android:layout_height="40dp"
+            android:layout_marginStart="10dp"
+            android:layout_weight="1.4"
+            android:background="@drawable/bg_tombol_hijau"
+            android:clickable="true"
+            android:focusable="true"
+            android:fontFamily="@font/poppins_medium"
+            android:gravity="center"
+            android:text="Tinjau berkas  →"
+            android:textColor="@color/putih"
+            android:textSize="12sp" />
+    </LinearLayout>
+</LinearLayout>

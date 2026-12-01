@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- [MATERI P10 - CHIP] warna latar chip filter: hijau saat dipilih, putih saat tidak -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:color="@color/hijau_sawit" android:state_checked="true" />
+    <item android:color="@color/putih" />
+</selector>

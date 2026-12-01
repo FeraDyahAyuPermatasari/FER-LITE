@@ -96,4 +96,66 @@
     <style name="Widget.Sikuda.NavIndicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
         <item name="android:color">@android:color/transparent</item>
     </style>
+
+    <!-- [MATERI P10 - TEXTINPUTLAYOUT] Kolom input bergaya OutlinedBox mengikuti warna SIKUDA -->
+    <style name="Widget.Sikuda.TextInput" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="boxCornerRadiusTopStart">14dp</item>
+        <item name="boxCornerRadiusTopEnd">14dp</item>
+        <item name="boxCornerRadiusBottomStart">14dp</item>
+        <item name="boxCornerRadiusBottomEnd">14dp</item>
+        <item name="boxStrokeColor">@color/garis_input</item>
+        <item name="boxBackgroundColor">@color/putih</item>
+        <item name="hintTextColor">@color/hijau_sawit</item>
+        <item name="startIconTint">@color/teks_muted</item>
+        <item name="endIconTint">@color/teks_muted</item>
+        <item name="android:textColorHint">@color/teks_muted</item>
+    </style>
+
+    <!-- [MATERI P10 - TEXTINPUTLAYOUT] Versi dropdown (pilih anggota) -->
+    <style name="Widget.Sikuda.TextInput.Dropdown" parent="Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu">
+        <item name="boxCornerRadiusTopStart">14dp</item>
+        <item name="boxCornerRadiusTopEnd">14dp</item>
+        <item name="boxCornerRadiusBottomStart">14dp</item>
+        <item name="boxCornerRadiusBottomEnd">14dp</item>
+        <item name="boxStrokeColor">@color/garis_input</item>
+        <item name="boxBackgroundColor">@color/putih</item>
+        <item name="hintTextColor">@color/hijau_sawit</item>
+        <item name="startIconTint">@color/teks_muted</item>
+        <item name="endIconTint">@color/teks_muted</item>
+        <item name="android:textColorHint">@color/teks_muted</item>
+    </style>
+
+    <!-- [MATERI P10 - CHIP & CHIPGROUP] Chip filter status (Semua / Menunggu / Aktif ...) -->
+    <style name="TextAppearance.Sikuda.Chip" parent="TextAppearance.Material3.LabelLarge">
+        <item name="android:fontFamily">@font/poppins_medium</item>
+        <item name="fontFamily">@font/poppins_medium</item>
+        <item name="android:textSize">12sp</item>
+    </style>
+
+    <style name="Widget.Sikuda.Chip" parent="Widget.Material3.Chip.Filter">
+        <item name="chipBackgroundColor">@color/chip_latar</item>
+        <item name="chipStrokeColor">@color/chip_garis</item>
+        <item name="chipStrokeWidth">1dp</item>
+        <item name="chipCornerRadius">20dp</item>
+        <item name="checkedIconVisible">false</item>
+        <item name="android:textColor">@color/chip_teks</item>
+        <item name="android:textAppearance">@style/TextAppearance.Sikuda.Chip</item>
+        <item name="ensureMinTouchTargetSize">false</item>
+    </style>
+
+    <!-- [MATERI P11 - TABLAYOUT] gaya teks tab -->
+    <style name="TextAppearance.Sikuda.Tab" parent="TextAppearance.Material3.TitleSmall">
+        <item name="android:fontFamily">@font/poppins_medium</item>
+        <item name="fontFamily">@font/poppins_medium</item>
+        <item name="android:textSize">13sp</item>
+        <item name="textAllCaps">false</item>
+        <item name="android:textAllCaps">false</item>
+    </style>
+
+    <!-- Judul kecil antar bagian (misal "Dokumen persyaratan") -->
+    <style name="TextAppearance.Sikuda.JudulBagian" parent="">
+        <item name="android:fontFamily">@font/poppins_bold</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textColor">@color/teks_utama</item>
+    </style>
 </resources>

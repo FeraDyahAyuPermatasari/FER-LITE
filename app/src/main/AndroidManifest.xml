@@ -107,14 +107,39 @@
             android:exported="false"
             android:theme="@style/Theme.Sikuda" />
 
-        <!-- ===== [FITUR BARU 1 - ROOM] HALAMAN DATA ANGGOTA TERSIMPAN ===== -->
+        <!-- ===== Admin Keanggotaan: halaman tambahan ===== -->
+        <!-- Detail & edit data anggota (menu Anggota) -->
         <activity
-            android:name=".sikuda.anggota.database.DaftarRoomActivity"
+            android:name=".sikuda.anggota.detail.DetailAnggotaActivity"
             android:exported="false"
             android:theme="@style/Theme.Sikuda" />
-        <!-- ===== [AKHIR FITUR BARU 1] ===== -->
-            <!-- [PERBAIKAN FITUR 1] Detail verifikasi data Room -->
-        <activity android:name=".sikuda.anggota.verifikasi.DetailRoomVerifikasiActivity" android:exported="false" />
+        <activity
+            android:name=".sikuda.anggota.detail.EditAnggotaActivity"
+            android:exported="false"
+            android:theme="@style/Theme.Sikuda"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- Simpanan: form transaksi & riwayat per anggota -->
+        <activity
+            android:name=".sikuda.anggota.simpanan.FormSimpananActivity"
+            android:exported="false"
+            android:theme="@style/Theme.Sikuda"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".sikuda.anggota.simpanan.RiwayatSimpananActivity"
+            android:exported="false"
+            android:theme="@style/Theme.Sikuda" />
+
+        <!-- Laporan data anggota (pengganti Cetak laporan) & pengaturan akun -->
+        <activity
+            android:name=".sikuda.anggota.laporan.LaporanAnggotaActivity"
+            android:exported="false"
+            android:theme="@style/Theme.Sikuda" />
+        <activity
+            android:name=".sikuda.anggota.pengaturan.PengaturanActivity"
+            android:exported="false"
+            android:theme="@style/Theme.Sikuda"
+            android:windowSoftInputMode="adjustResize" />
     </application>
 
 </manifest>

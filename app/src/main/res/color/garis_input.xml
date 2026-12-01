@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- [MATERI P10 - TEXTINPUTLAYOUT] warna garis kolom input: hijau saat fokus -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:color="@color/hijau_sawit" android:state_focused="true" />
+    <item android:color="@color/hijau_sawit" android:state_hovered="true" />
+    <item android:color="@color/garis" />
+</selector>
