@@ -23,7 +23,7 @@ import kotlinx.coroutines.launch
 // Klik anggota -> riwayat transaksi; tombol tambah -> form transaksi simpanan.
 class SimpananFragment : Fragment() {
 
-    // [MATERI P7] Langkah 5: definisikan binding di fragment
+    // [MATERI P3 - VIEWBINDING] & [MATERI P7] Langkah 5: definisikan binding di fragment
     private var _binding: FragmentSimpananBinding? = null
     private val binding get() = _binding!!
 

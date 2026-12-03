@@ -16,6 +16,7 @@ class AnggotaAdapter(
     private val onItemClick: (AnggotaEntity) -> Unit
 ) : RecyclerView.Adapter<AnggotaAdapter.AnggotaViewHolder>() {
 
+    // [MATERI P3 - VIEWBINDING] akses view item tanpa findViewById
     inner class AnggotaViewHolder(val binding: ItemAnggotaBinding) :
         RecyclerView.ViewHolder(binding.root)
 

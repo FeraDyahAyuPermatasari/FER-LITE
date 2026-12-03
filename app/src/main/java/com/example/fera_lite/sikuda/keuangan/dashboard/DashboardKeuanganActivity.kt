@@ -13,6 +13,7 @@ import com.google.android.material.snackbar.Snackbar
 
 class DashboardKeuanganActivity : AppCompatActivity() {
 
+    // [MATERI P3 - VIEWBINDING] akses komponen layout tanpa findViewById
     private lateinit var binding: ActivityDashboardKeuanganBinding
 
     override fun onCreate(savedInstanceState: Bundle?) {

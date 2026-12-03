@@ -27,7 +27,7 @@ import kotlinx.coroutines.launch
 // lalu dievaluasi: Aktif / Pasif (3 bulan tidak transaksi) / Belum ada transaksi.
 class TrackingFragment : Fragment() {
 
-    // [MATERI P7] Langkah 5: definisikan binding di fragment
+    // [MATERI P3 - VIEWBINDING] & [MATERI P7] Langkah 5: definisikan binding di fragment
     private var _binding: FragmentTrackingBinding? = null
     private val binding get() = _binding!!
 

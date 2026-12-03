@@ -33,6 +33,7 @@ class DetailVerifikasiActivity : AppCompatActivity() {
         const val EXTRA_ID = "anggotaId"
     }
 
+    // [MATERI P3 - VIEWBINDING] akses komponen layout tanpa findViewById
     private lateinit var binding: ActivityDetailVerifikasiBinding
     private lateinit var db: AppDatabase
     private var anggota: AnggotaEntity? = null

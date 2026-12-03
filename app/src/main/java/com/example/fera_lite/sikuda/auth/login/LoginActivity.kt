@@ -18,6 +18,7 @@ import kotlinx.coroutines.launch
 // Fokus: role Admin Keanggotaan. Akun dicek ke tabel "pengguna" di Room.
 class LoginActivity : AppCompatActivity() {
 
+    // [MATERI P3 - VIEWBINDING] akses komponen layout tanpa findViewById
     private lateinit var binding: ActivityLoginBinding
     private lateinit var db: AppDatabase
 
@@ -69,39 +70,47 @@ class LoginActivity : AppCompatActivity() {
 
             // (C) [MATERI P13 - ROOM] Cek akun ke database memakai coroutine
             lifecycleScope.launch {
-                val pengguna = db.penggunaDao().login(username, password)
+                val pengguna = db.penggunaDao().cariUsername(username)
 
-                if (pengguna != null) {
-                    // [MATERI P6 - SHAREDPREFERENCES] Langkah 2:
-                    // Set isLogin menjadi true dan simpan data akun jika autentikasi berhasil
-                    val editor = sharedPref.edit()
-                    editor.putBoolean("isLogin", true)
-                    editor.putInt("penggunaId", pengguna.id)
-                    editor.putString("username", pengguna.username)
-                    editor.putString("nama", pengguna.nama)
-                    editor.putString("role", pengguna.role)
-                    editor.apply()
+                when {
+                    // (E1) Username belum terdaftar
+                    pengguna == null -> {
+                        binding.inputPassword.text.clear()
+                        tampilkanDialogGagal("Username \"$username\" tidak terdaftar. Periksa kembali username Anda atau daftar akun baru melalui Register With Gmail.")
+                    }
+                    // (E2) Username ada tetapi password salah
+                    pengguna.password != password.trim() -> {
+                        binding.inputPassword.text.clear()
+                        tampilkanDialogGagal("Password untuk username \"${pengguna.username}\" salah. Silakan coba lagi.")
+                    }
+                    else -> {
+                        // [MATERI P6 - SHAREDPREFERENCES] Langkah 2:
+                        // Set isLogin menjadi true dan simpan data akun jika autentikasi berhasil
+                        val editor = sharedPref.edit()
+                        editor.putBoolean("isLogin", true)
+                        editor.putInt("penggunaId", pengguna.id)
+                        editor.putString("username", pengguna.username)
+                        editor.putString("nama", pengguna.nama)
+                        editor.putString("role", pengguna.role)
+                        editor.apply()
 
-                    // (D) Pindah ke halaman utama Admin Keanggotaan (BaseActivity + bottom navigation)
-                    // CLEAR_TASK: Beranda Guest & Login dihapus dari tumpukan halaman
-                    val intent = Intent(this@LoginActivity, BaseActivity::class.java)
-                    intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
-                    startActivity(intent)
-                    finish()
-                } else {
-                    // (E) Gagal: kosongkan password & tampilkan AlertDialog
-                    binding.inputPassword.text.clear()
-                    tampilkanDialogGagal()
+                        // (D) Pindah ke halaman utama Admin Keanggotaan (BaseActivity + bottom navigation)
+                        // CLEAR_TASK: Beranda Guest & Login dihapus dari tumpukan halaman
+                        val intent = Intent(this@LoginActivity, BaseActivity::class.java)
+                        intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+                        startActivity(intent)
+                        finish()
+                    }
                 }
             }
         }
     }
 
     // [MATERI P4 - ALERTDIALOG] Jika username/password salah -> AlertDialog "Silahkan coba lagi"
-    private fun tampilkanDialogGagal() {
+    private fun tampilkanDialogGagal(pesan: String) {
         MaterialAlertDialogBuilder(this)
             .setTitle(getString(R.string.login_gagal_judul))
-            .setMessage(getString(R.string.login_coba_lagi))
+            .setMessage(pesan)
             .setPositiveButton(getString(R.string.tutup)) { dialog, _ ->
                 dialog.dismiss()
             }

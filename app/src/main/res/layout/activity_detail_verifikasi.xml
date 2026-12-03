@@ -1,523 +1,522 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- A5 · Detail Verifikasi / Detail Pengajuan
      Data calon anggota, 3 dokumen persyaratan (bisa dibuka), lalu tombol Tolak / Terima. -->
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/hijau_tua"
     android:fitsSystemWindows="true"
+    android:orientation="vertical"
     tools:context=".sikuda.anggota.verifikasi.DetailVerifikasiActivity">
 
-    <View
-        android:layout_width="0dp"
+    <androidx.coordinatorlayout.widget.CoordinatorLayout
+        android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:background="@color/latar"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        android:layout_weight="1"
+        android:background="@color/latar">
 
-    <include
-        android:id="@+id/header"
-        layout="@layout/view_header"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
-
-    <androidx.core.widget.NestedScrollView
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:clipToPadding="false"
-        app:layout_constraintBottom_toTopOf="@id/barTombol"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/header">
-
-        <LinearLayout
+        <!-- [MATERI P5 - COORDINATORLAYOUT & APPBARLAYOUT] header ikut tergulung saat halaman di-scroll -->
+        <com.google.android.material.appbar.AppBarLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:paddingHorizontal="20dp"
-            android:paddingBottom="20dp">
+            android:background="@color/latar"
+            app:elevation="0dp">
 
-            <!-- Kartu data calon anggota -->
+            <include
+                android:id="@+id/header"
+                layout="@layout/view_header"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:layout_scrollFlags="scroll|enterAlways" />
+        </com.google.android.material.appbar.AppBarLayout>
+
+        <androidx.core.widget.NestedScrollView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            app:layout_behavior="@string/appbar_scrolling_view_behavior"
+            android:clipToPadding="false">
+
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="14dp"
-                android:background="@drawable/bg_kartu"
-                android:elevation="3dp"
                 android:orientation="vertical"
-                android:padding="16dp">
+                android:paddingHorizontal="20dp"
+                android:paddingBottom="20dp">
 
+                <!-- Kartu data calon anggota -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal">
-
-                    <TextView
-                        android:id="@+id/txtInisial"
-                        android:layout_width="48dp"
-                        android:layout_height="48dp"
-                        android:background="@drawable/bg_avatar_oranye"
-                        android:fontFamily="@font/poppins_bold"
-                        android:gravity="center"
-                        android:textColor="@color/oranye_tandan"
-                        android:textSize="16sp"
-                        tools:text="AF" />
+                    android:layout_marginTop="14dp"
+                    android:background="@drawable/bg_kartu"
+                    android:elevation="3dp"
+                    android:orientation="vertical"
+                    android:padding="16dp">
 
                     <LinearLayout
-                        android:layout_width="0dp"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="12dp"
-                        android:layout_weight="1"
-                        android:orientation="vertical">
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
 
                         <TextView
-                            android:id="@+id/txtNama"
+                            android:id="@+id/txtInisial"
+                            android:layout_width="48dp"
+                            android:layout_height="48dp"
+                            android:background="@drawable/bg_avatar_oranye"
+                            android:fontFamily="@font/poppins_bold"
+                            android:gravity="center"
+                            android:textColor="@color/oranye_tandan"
+                            android:textSize="16sp"
+                            tools:text="AF" />
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="12dp"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:id="@+id/txtNama"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/poppins_bold"
+                                android:textColor="@color/teks_utama"
+                                android:textSize="16sp"
+                                tools:text="Ahmad Fauzi" />
+
+                            <TextView
+                                android:id="@+id/txtPeran"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/poppins_regular"
+                                android:text="Calon anggota baru"
+                                android:textColor="@color/teks_muted"
+                                android:textSize="11sp" />
+                        </LinearLayout>
+
+                        <TextView
+                            android:id="@+id/txtStatus"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:fontFamily="@font/poppins_bold"
-                            android:textColor="@color/teks_utama"
-                            android:textSize="16sp"
-                            tools:text="Ahmad Fauzi" />
+                            android:background="@drawable/bg_badge_kuning"
+                            android:fontFamily="@font/poppins_medium"
+                            android:paddingHorizontal="10dp"
+                            android:paddingVertical="3dp"
+                            android:textColor="@color/emas_minyak"
+                            android:textSize="10sp"
+                            tools:text="Menunggu" />
+                    </LinearLayout>
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginTop="14dp"
+                        android:background="@color/garis" />
+
+                    <LinearLayout
+                        android:id="@+id/barisNik"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:orientation="horizontal">
 
                         <TextView
-                            android:id="@+id/txtPeran"
-                            android:layout_width="wrap_content"
+                            android:layout_width="110dp"
                             android:layout_height="wrap_content"
                             android:fontFamily="@font/poppins_regular"
-                            android:text="Calon anggota baru"
+                            android:text="NIK"
                             android:textColor="@color/teks_muted"
+                            android:textSize="12sp" />
+
+                        <TextView
+                            android:id="@+id/txtNik"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:fontFamily="@font/poppins_medium"
+                            android:gravity="end"
+                            android:textColor="@color/teks_utama"
+                            android:textSize="12sp" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/barisTelepon"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="110dp"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/poppins_regular"
+                            android:text="No. HP"
+                            android:textColor="@color/teks_muted"
+                            android:textSize="12sp" />
+
+                        <TextView
+                            android:id="@+id/txtTelepon"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:fontFamily="@font/poppins_medium"
+                            android:gravity="end"
+                            android:textColor="@color/teks_utama"
+                            android:textSize="12sp" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/barisNoSurat"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="110dp"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/poppins_regular"
+                            android:text="No. surat"
+                            android:textColor="@color/teks_muted"
+                            android:textSize="12sp" />
+
+                        <TextView
+                            android:id="@+id/txtNoSurat"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:fontFamily="@font/poppins_medium"
+                            android:gravity="end"
+                            android:textColor="@color/teks_utama"
+                            android:textSize="12sp" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/barisAlamat"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="110dp"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/poppins_regular"
+                            android:text="Alamat"
+                            android:textColor="@color/teks_muted"
+                            android:textSize="12sp" />
+
+                        <TextView
+                            android:id="@+id/txtAlamat"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:fontFamily="@font/poppins_medium"
+                            android:gravity="end"
+                            android:textColor="@color/teks_utama"
+                            android:textSize="12sp" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/barisTanggalDaftar"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="110dp"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/poppins_regular"
+                            android:text="Tanggal daftar"
+                            android:textColor="@color/teks_muted"
+                            android:textSize="12sp" />
+
+                        <TextView
+                            android:id="@+id/txtTanggalDaftar"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:fontFamily="@font/poppins_medium"
+                            android:gravity="end"
+                            android:textColor="@color/teks_utama"
+                            android:textSize="12sp" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/barisTanggalVerifikasi"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:orientation="horizontal"
+                        android:visibility="gone">
+
+                        <TextView
+                            android:layout_width="110dp"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/poppins_regular"
+                            android:text="Diverifikasi"
+                            android:textColor="@color/teks_muted"
+                            android:textSize="12sp" />
+
+                        <TextView
+                            android:id="@+id/txtTanggalVerifikasi"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:fontFamily="@font/poppins_medium"
+                            android:gravity="end"
+                            android:textColor="@color/teks_utama"
+                            android:textSize="12sp" />
+                    </LinearLayout>
+
+                </LinearLayout>
+
+                <!-- Alasan penolakan (hanya jika ditolak) -->
+                <TextView
+                    android:id="@+id/txtAlasan"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:background="@drawable/bg_tombol_tolak"
+                    android:fontFamily="@font/poppins_regular"
+                    android:padding="14dp"
+                    android:textColor="@color/bahaya"
+                    android:textSize="12sp"
+                    android:visibility="gone"
+                    tools:text="Alasan penolakan: berkas KK tidak terbaca" />
+
+                <TextView
+                    style="@style/TextAppearance.Sikuda.JudulBagian"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="20dp"
+                    android:text="Dokumen persyaratan" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:background="@drawable/bg_kartu"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:padding="12dp">
+
+                        <FrameLayout
+                            android:id="@+id/wadahIkonKtp"
+                            android:layout_width="38dp"
+                            android:layout_height="38dp"
+                            android:background="@drawable/bg_ikon_merah">
+
+                            <ImageView
+                                android:id="@+id/imgIkonKtp"
+                                android:layout_width="18dp"
+                                android:layout_height="18dp"
+                                android:layout_gravity="center"
+                                android:importantForAccessibility="no"
+                                android:src="@drawable/ic_file"
+                                app:tint="@color/bahaya" />
+                        </FrameLayout>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="12dp"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/poppins_bold"
+                                android:text="KTP"
+                                android:textColor="@color/teks_utama"
+                                android:textSize="13sp" />
+
+                            <TextView
+                                android:id="@+id/txtBerkasKtp"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:ellipsize="middle"
+                                android:fontFamily="@font/poppins_regular"
+                                android:maxLines="1"
+                                android:text="Belum dilampirkan"
+                                android:textColor="@color/teks_muted"
+                                android:textSize="11sp" />
+                        </LinearLayout>
+
+                        <TextView
+                            android:id="@+id/btnLihatKtp"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="8dp"
+                            android:background="@drawable/bg_badge_hijau"
+                            android:clickable="true"
+                            android:drawablePadding="4dp"
+                            android:focusable="true"
+                            android:fontFamily="@font/poppins_medium"
+                            android:paddingHorizontal="10dp"
+                            android:paddingVertical="6dp"
+                            android:text="Lihat"
+                            android:textColor="@color/hijau_sawit"
                             android:textSize="11sp" />
                     </LinearLayout>
 
-                    <TextView
-                        android:id="@+id/txtStatus"
-                        android:layout_width="wrap_content"
+                    <LinearLayout
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:background="@drawable/bg_badge_kuning"
-                        android:fontFamily="@font/poppins_medium"
-                        android:paddingHorizontal="10dp"
-                        android:paddingVertical="3dp"
-                        android:textColor="@color/emas_minyak"
-                        android:textSize="10sp"
-                        tools:text="Menunggu" />
-                </LinearLayout>
+                        android:layout_marginTop="10dp"
+                        android:background="@drawable/bg_kartu"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:padding="12dp">
 
-                <View
-                    android:layout_width="match_parent"
-                    android:layout_height="1dp"
-                    android:layout_marginTop="14dp"
-                    android:background="@color/garis" />
+                        <FrameLayout
+                            android:id="@+id/wadahIkonKk"
+                            android:layout_width="38dp"
+                            android:layout_height="38dp"
+                            android:background="@drawable/bg_ikon_merah">
 
-                <LinearLayout
-                    android:id="@+id/barisNik"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp"
-                    android:orientation="horizontal">
+                            <ImageView
+                                android:id="@+id/imgIkonKk"
+                                android:layout_width="18dp"
+                                android:layout_height="18dp"
+                                android:layout_gravity="center"
+                                android:importantForAccessibility="no"
+                                android:src="@drawable/ic_file"
+                                app:tint="@color/bahaya" />
+                        </FrameLayout>
 
-                    <TextView
-                        android:layout_width="110dp"
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="12dp"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/poppins_bold"
+                                android:text="Kartu Keluarga"
+                                android:textColor="@color/teks_utama"
+                                android:textSize="13sp" />
+
+                            <TextView
+                                android:id="@+id/txtBerkasKk"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:ellipsize="middle"
+                                android:fontFamily="@font/poppins_regular"
+                                android:maxLines="1"
+                                android:text="Belum dilampirkan"
+                                android:textColor="@color/teks_muted"
+                                android:textSize="11sp" />
+                        </LinearLayout>
+
+                        <TextView
+                            android:id="@+id/btnLihatKk"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="8dp"
+                            android:background="@drawable/bg_badge_hijau"
+                            android:clickable="true"
+                            android:drawablePadding="4dp"
+                            android:focusable="true"
+                            android:fontFamily="@font/poppins_medium"
+                            android:paddingHorizontal="10dp"
+                            android:paddingVertical="6dp"
+                            android:text="Lihat"
+                            android:textColor="@color/hijau_sawit"
+                            android:textSize="11sp" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:fontFamily="@font/poppins_regular"
-                        android:text="NIK"
-                        android:textColor="@color/teks_muted"
-                        android:textSize="12sp" />
+                        android:layout_marginTop="10dp"
+                        android:background="@drawable/bg_kartu"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:padding="12dp">
 
-                    <TextView
-                        android:id="@+id/txtNik"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:fontFamily="@font/poppins_medium"
-                        android:gravity="end"
-                        android:textColor="@color/teks_utama"
-                        android:textSize="12sp" />
-                </LinearLayout>
+                        <FrameLayout
+                            android:id="@+id/wadahIkonSurat"
+                            android:layout_width="38dp"
+                            android:layout_height="38dp"
+                            android:background="@drawable/bg_ikon_merah">
 
-                <LinearLayout
-                    android:id="@+id/barisTelepon"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp"
-                    android:orientation="horizontal">
+                            <ImageView
+                                android:id="@+id/imgIkonSurat"
+                                android:layout_width="18dp"
+                                android:layout_height="18dp"
+                                android:layout_gravity="center"
+                                android:importantForAccessibility="no"
+                                android:src="@drawable/ic_file"
+                                app:tint="@color/bahaya" />
+                        </FrameLayout>
 
-                    <TextView
-                        android:layout_width="110dp"
-                        android:layout_height="wrap_content"
-                        android:fontFamily="@font/poppins_regular"
-                        android:text="No. HP"
-                        android:textColor="@color/teks_muted"
-                        android:textSize="12sp" />
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="12dp"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
 
-                    <TextView
-                        android:id="@+id/txtTelepon"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:fontFamily="@font/poppins_medium"
-                        android:gravity="end"
-                        android:textColor="@color/teks_utama"
-                        android:textSize="12sp" />
-                </LinearLayout>
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/poppins_bold"
+                                android:text="Surat Pernyataan"
+                                android:textColor="@color/teks_utama"
+                                android:textSize="13sp" />
 
-                <LinearLayout
-                    android:id="@+id/barisNoSurat"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp"
-                    android:orientation="horizontal">
+                            <TextView
+                                android:id="@+id/txtBerkasSurat"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:ellipsize="middle"
+                                android:fontFamily="@font/poppins_regular"
+                                android:maxLines="1"
+                                android:text="Belum dilampirkan"
+                                android:textColor="@color/teks_muted"
+                                android:textSize="11sp" />
+                        </LinearLayout>
 
-                    <TextView
-                        android:layout_width="110dp"
-                        android:layout_height="wrap_content"
-                        android:fontFamily="@font/poppins_regular"
-                        android:text="No. surat"
-                        android:textColor="@color/teks_muted"
-                        android:textSize="12sp" />
-
-                    <TextView
-                        android:id="@+id/txtNoSurat"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:fontFamily="@font/poppins_medium"
-                        android:gravity="end"
-                        android:textColor="@color/teks_utama"
-                        android:textSize="12sp" />
-                </LinearLayout>
-
-                <LinearLayout
-                    android:id="@+id/barisAlamat"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp"
-                    android:orientation="horizontal">
-
-                    <TextView
-                        android:layout_width="110dp"
-                        android:layout_height="wrap_content"
-                        android:fontFamily="@font/poppins_regular"
-                        android:text="Alamat"
-                        android:textColor="@color/teks_muted"
-                        android:textSize="12sp" />
-
-                    <TextView
-                        android:id="@+id/txtAlamat"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:fontFamily="@font/poppins_medium"
-                        android:gravity="end"
-                        android:textColor="@color/teks_utama"
-                        android:textSize="12sp" />
-                </LinearLayout>
-
-                <LinearLayout
-                    android:id="@+id/barisTanggalDaftar"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp"
-                    android:orientation="horizontal">
-
-                    <TextView
-                        android:layout_width="110dp"
-                        android:layout_height="wrap_content"
-                        android:fontFamily="@font/poppins_regular"
-                        android:text="Tanggal daftar"
-                        android:textColor="@color/teks_muted"
-                        android:textSize="12sp" />
-
-                    <TextView
-                        android:id="@+id/txtTanggalDaftar"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:fontFamily="@font/poppins_medium"
-                        android:gravity="end"
-                        android:textColor="@color/teks_utama"
-                        android:textSize="12sp" />
-                </LinearLayout>
-
-                <LinearLayout
-                    android:id="@+id/barisTanggalVerifikasi"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp"
-                    android:orientation="horizontal"
-                    android:visibility="gone">
-
-                    <TextView
-                        android:layout_width="110dp"
-                        android:layout_height="wrap_content"
-                        android:fontFamily="@font/poppins_regular"
-                        android:text="Diverifikasi"
-                        android:textColor="@color/teks_muted"
-                        android:textSize="12sp" />
-
-                    <TextView
-                        android:id="@+id/txtTanggalVerifikasi"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:fontFamily="@font/poppins_medium"
-                        android:gravity="end"
-                        android:textColor="@color/teks_utama"
-                        android:textSize="12sp" />
-                </LinearLayout>
+                        <TextView
+                            android:id="@+id/btnLihatSurat"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="8dp"
+                            android:background="@drawable/bg_badge_hijau"
+                            android:clickable="true"
+                            android:drawablePadding="4dp"
+                            android:focusable="true"
+                            android:fontFamily="@font/poppins_medium"
+                            android:paddingHorizontal="10dp"
+                            android:paddingVertical="6dp"
+                            android:text="Lihat"
+                            android:textColor="@color/hijau_sawit"
+                            android:textSize="11sp" />
+                    </LinearLayout>
 
             </LinearLayout>
-
-            <!-- Alasan penolakan (hanya jika ditolak) -->
-            <TextView
-                android:id="@+id/txtAlasan"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:background="@drawable/bg_tombol_tolak"
-                android:fontFamily="@font/poppins_regular"
-                android:padding="14dp"
-                android:textColor="@color/bahaya"
-                android:textSize="12sp"
-                android:visibility="gone"
-                tools:text="Alasan penolakan: berkas KK tidak terbaca" />
-
-            <TextView
-                style="@style/TextAppearance.Sikuda.JudulBagian"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="20dp"
-                android:text="Dokumen persyaratan" />
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp"
-                    android:background="@drawable/bg_kartu"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal"
-                    android:padding="12dp">
-
-                    <FrameLayout
-                        android:id="@+id/wadahIkonKtp"
-                        android:layout_width="38dp"
-                        android:layout_height="38dp"
-                        android:background="@drawable/bg_ikon_merah">
-
-                        <ImageView
-                            android:id="@+id/imgIkonKtp"
-                            android:layout_width="18dp"
-                            android:layout_height="18dp"
-                            android:layout_gravity="center"
-                            android:importantForAccessibility="no"
-                            android:src="@drawable/ic_file"
-                            app:tint="@color/bahaya" />
-                    </FrameLayout>
-
-                    <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="12dp"
-                        android:layout_weight="1"
-                        android:orientation="vertical">
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:fontFamily="@font/poppins_bold"
-                            android:text="KTP"
-                            android:textColor="@color/teks_utama"
-                            android:textSize="13sp" />
-
-                        <TextView
-                            android:id="@+id/txtBerkasKtp"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:ellipsize="middle"
-                            android:fontFamily="@font/poppins_regular"
-                            android:maxLines="1"
-                            android:text="Belum dilampirkan"
-                            android:textColor="@color/teks_muted"
-                            android:textSize="11sp" />
-                    </LinearLayout>
-
-                    <TextView
-                        android:id="@+id/btnLihatKtp"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="8dp"
-                        android:background="@drawable/bg_badge_hijau"
-                        android:clickable="true"
-                        android:drawablePadding="4dp"
-                        android:focusable="true"
-                        android:fontFamily="@font/poppins_medium"
-                        android:paddingHorizontal="10dp"
-                        android:paddingVertical="6dp"
-                        android:text="Lihat"
-                        android:textColor="@color/hijau_sawit"
-                        android:textSize="11sp" />
-                </LinearLayout>
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp"
-                    android:background="@drawable/bg_kartu"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal"
-                    android:padding="12dp">
-
-                    <FrameLayout
-                        android:id="@+id/wadahIkonKk"
-                        android:layout_width="38dp"
-                        android:layout_height="38dp"
-                        android:background="@drawable/bg_ikon_merah">
-
-                        <ImageView
-                            android:id="@+id/imgIkonKk"
-                            android:layout_width="18dp"
-                            android:layout_height="18dp"
-                            android:layout_gravity="center"
-                            android:importantForAccessibility="no"
-                            android:src="@drawable/ic_file"
-                            app:tint="@color/bahaya" />
-                    </FrameLayout>
-
-                    <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="12dp"
-                        android:layout_weight="1"
-                        android:orientation="vertical">
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:fontFamily="@font/poppins_bold"
-                            android:text="Kartu Keluarga"
-                            android:textColor="@color/teks_utama"
-                            android:textSize="13sp" />
-
-                        <TextView
-                            android:id="@+id/txtBerkasKk"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:ellipsize="middle"
-                            android:fontFamily="@font/poppins_regular"
-                            android:maxLines="1"
-                            android:text="Belum dilampirkan"
-                            android:textColor="@color/teks_muted"
-                            android:textSize="11sp" />
-                    </LinearLayout>
-
-                    <TextView
-                        android:id="@+id/btnLihatKk"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="8dp"
-                        android:background="@drawable/bg_badge_hijau"
-                        android:clickable="true"
-                        android:drawablePadding="4dp"
-                        android:focusable="true"
-                        android:fontFamily="@font/poppins_medium"
-                        android:paddingHorizontal="10dp"
-                        android:paddingVertical="6dp"
-                        android:text="Lihat"
-                        android:textColor="@color/hijau_sawit"
-                        android:textSize="11sp" />
-                </LinearLayout>
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp"
-                    android:background="@drawable/bg_kartu"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal"
-                    android:padding="12dp">
-
-                    <FrameLayout
-                        android:id="@+id/wadahIkonSurat"
-                        android:layout_width="38dp"
-                        android:layout_height="38dp"
-                        android:background="@drawable/bg_ikon_merah">
-
-                        <ImageView
-                            android:id="@+id/imgIkonSurat"
-                            android:layout_width="18dp"
-                            android:layout_height="18dp"
-                            android:layout_gravity="center"
-                            android:importantForAccessibility="no"
-                            android:src="@drawable/ic_file"
-                            app:tint="@color/bahaya" />
-                    </FrameLayout>
-
-                    <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="12dp"
-                        android:layout_weight="1"
-                        android:orientation="vertical">
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:fontFamily="@font/poppins_bold"
-                            android:text="Surat Pernyataan"
-                            android:textColor="@color/teks_utama"
-                            android:textSize="13sp" />
-
-                        <TextView
-                            android:id="@+id/txtBerkasSurat"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:ellipsize="middle"
-                            android:fontFamily="@font/poppins_regular"
-                            android:maxLines="1"
-                            android:text="Belum dilampirkan"
-                            android:textColor="@color/teks_muted"
-                            android:textSize="11sp" />
-                    </LinearLayout>
-
-                    <TextView
-                        android:id="@+id/btnLihatSurat"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="8dp"
-                        android:background="@drawable/bg_badge_hijau"
-                        android:clickable="true"
-                        android:drawablePadding="4dp"
-                        android:focusable="true"
-                        android:fontFamily="@font/poppins_medium"
-                        android:paddingHorizontal="10dp"
-                        android:paddingVertical="6dp"
-                        android:text="Lihat"
-                        android:textColor="@color/hijau_sawit"
-                        android:textSize="11sp" />
-                </LinearLayout>
-
-        </LinearLayout>
-    </androidx.core.widget.NestedScrollView>
+        </androidx.core.widget.NestedScrollView>
+    </androidx.coordinatorlayout.widget.CoordinatorLayout>
 
     <!-- Tombol keputusan verifikasi (hanya untuk status Menunggu) -->
     <LinearLayout
         android:id="@+id/barTombol"
-        android:layout_width="0dp"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="@color/latar"
         android:orientation="horizontal"
         android:paddingHorizontal="20dp"
-        android:paddingVertical="14dp"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent">
+        android:paddingVertical="14dp">
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnTolak"
@@ -544,4 +543,4 @@
             app:icon="@drawable/ic_check"
             app:iconGravity="textStart" />
     </LinearLayout>
-</androidx.constraintlayout.widget.ConstraintLayout>
+</LinearLayout>

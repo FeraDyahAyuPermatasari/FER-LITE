@@ -10,6 +10,7 @@ import com.example.fera_lite.databinding.ActivityProfilDeveloperBinding
 // Isi data (nama, sosmed, hobi, kekuatan) ada di res/values/strings.xml bagian "PROFIL DEVELOPER"
 class ProfilDeveloperActivity : AppCompatActivity() {
 
+    // [MATERI P3 - VIEWBINDING] akses komponen layout tanpa findViewById
     private lateinit var binding: ActivityProfilDeveloperBinding
 
     override fun onCreate(savedInstanceState: Bundle?) {

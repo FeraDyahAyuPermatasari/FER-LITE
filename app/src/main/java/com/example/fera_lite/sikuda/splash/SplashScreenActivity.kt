@@ -8,6 +8,7 @@ import com.example.fera_lite.databinding.ActivitySplashScreenBinding
 import com.example.fera_lite.sikuda.data.AppDatabase
 import com.example.fera_lite.sikuda.data.DataAwal
 import com.example.fera_lite.sikuda.anggota.BaseActivity
+import com.example.fera_lite.sikuda.auth.onboarding.OnboardingActivity
 import com.example.fera_lite.sikuda.guest.beranda.MainActivity
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -19,6 +20,7 @@ import kotlinx.coroutines.launch
 // =====================================================================
 class SplashScreenActivity : AppCompatActivity() {
 
+    // [MATERI P3 - VIEWBINDING]
     private lateinit var binding: ActivitySplashScreenBinding
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -42,7 +44,13 @@ class SplashScreenActivity : AppCompatActivity() {
             // Pengecekan isLogin dipindahkan ke SplashScreenActivity
             val isLogin = sharedPref.getBoolean("isLogin", false)
 
-            val intent = if (isLogin) {
+            // [MATERI P11 - ONBOARD SCREEN] Onboarding hanya tampil saat aplikasi pertama kali dibuka
+            val sudahOnboarding = getSharedPreferences(OnboardingActivity.PREF_APLIKASI, MODE_PRIVATE)
+                .getBoolean(OnboardingActivity.KEY_SUDAH_ONBOARDING, false)
+
+            val intent = if (!sudahOnboarding) {
+                Intent(this@SplashScreenActivity, OnboardingActivity::class.java)
+            } else if (isLogin) {
                 // isLogin = true  -> langsung ke halaman utama
                 // [MATERI P7] alur SplashScreen diarahkan ke BaseActivity (bottom navigation)
                 Intent(this@SplashScreenActivity, BaseActivity::class.java)

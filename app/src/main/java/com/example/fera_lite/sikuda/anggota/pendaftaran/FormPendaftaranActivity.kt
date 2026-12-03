@@ -39,6 +39,7 @@ class FormPendaftaranActivity : AppCompatActivity() {
         private const val BATAS_UKURAN = 5L * 1024 * 1024 // 5 MB per berkas (sesuai SKPL)
     }
 
+    // [MATERI P3 - VIEWBINDING] akses komponen layout tanpa findViewById
     private lateinit var binding: ActivityFormPendaftaranBinding
     private lateinit var db: AppDatabase
 

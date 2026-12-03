@@ -21,6 +21,7 @@ class RiwayatSimpananActivity : AppCompatActivity() {
         const val EXTRA_ID = "anggotaId"
     }
 
+    // [MATERI P3 - VIEWBINDING] akses komponen layout tanpa findViewById
     private lateinit var binding: ActivityRiwayatSimpananBinding
     private lateinit var db: AppDatabase
     private lateinit var adapter: TransaksiAdapter

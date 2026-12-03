@@ -16,6 +16,7 @@ class TransaksiAdapter(
     private val onItemClick: (SimpananEntity) -> Unit
 ) : RecyclerView.Adapter<TransaksiAdapter.TransaksiViewHolder>() {
 
+    // [MATERI P3 - VIEWBINDING] akses view item tanpa findViewById
     inner class TransaksiViewHolder(val binding: ItemTransaksiSimpananBinding) :
         RecyclerView.ViewHolder(binding.root)
 

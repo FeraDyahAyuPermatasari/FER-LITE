@@ -25,7 +25,7 @@ import kotlinx.coroutines.launch
 // dan difilter berdasarkan status menggunakan ChipGroup.
 class PendaftaranFragment : Fragment() {
 
-    // [MATERI P7] Langkah 5: definisikan binding di fragment
+    // [MATERI P3 - VIEWBINDING] & [MATERI P7] Langkah 5: definisikan binding di fragment
     private var _binding: FragmentPendaftaranBinding? = null
     private val binding get() = _binding!!
 

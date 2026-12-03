@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- [MATERI P7 - FRAGMENT] A6 · Data Anggota (menu Anggota)
-     Daftar anggota resmi (aktif, pasif, keluar) dari Room + pencarian + filter status. -->
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- [MATERI P7 - FRAGMENT] A6 · Data Anggota (menu Anggota): anggota resmi dari Room + pencarian + filter status -->
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
@@ -9,157 +8,159 @@
     android:background="@color/latar"
     tools:context=".sikuda.anggota.data.DataAnggotaFragment">
 
-    <include
-        android:id="@+id/header"
-        layout="@layout/view_header"
-        android:layout_width="0dp"
+    <!-- [MATERI P5 - COORDINATORLAYOUT & APPBARLAYOUT] header ikut tergulung saat daftar di-scroll,
+         filter tetap menempel di atas -->
+    <com.google.android.material.appbar.AppBarLayout
+        android:id="@+id/appBar"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        android:background="@color/latar"
+        app:elevation="0dp">
 
-    <!-- [MATERI P10 - CHIP & CHIPGROUP] filter status anggota -->
-    <HorizontalScrollView
-        android:id="@+id/scrollChip"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="10dp"
-        android:clipToPadding="false"
-        android:paddingHorizontal="20dp"
-        android:scrollbars="none"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/header">
-
-        <com.google.android.material.chip.ChipGroup
-            android:id="@+id/chipGroupStatus"
-            android:layout_width="wrap_content"
+        <include
+            android:id="@+id/header"
+            layout="@layout/view_header"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            app:checkedChip="@id/chipSemua"
-            app:selectionRequired="true"
-            app:singleLine="true"
-            app:singleSelection="true">
+            app:layout_scrollFlags="scroll|enterAlways" />
 
-            <com.google.android.material.chip.Chip
-                android:id="@+id/chipSemua"
-                style="@style/Widget.Sikuda.Chip"
-                android:layout_width="wrap_content"
+        <LinearLayout
+            app:layout_scrollFlags="scroll|enterAlways"
+            android:id="@+id/btnTracking"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="20dp"
+            android:layout_marginTop="10dp"
+            android:background="@drawable/bg_input"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:padding="12dp">
+        
+            <FrameLayout
+                android:layout_width="34dp"
+                android:layout_height="34dp"
+                android:background="@drawable/bg_ikon_hijau">
+        
+                <ImageView
+                    android:layout_width="17dp"
+                    android:layout_height="17dp"
+                    android:layout_gravity="center"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_activity"
+                    app:tint="@color/hijau_sawit" />
+            </FrameLayout>
+        
+            <TextView
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:text="Semua" />
-
-            <com.google.android.material.chip.Chip
-                android:id="@+id/chipAktif"
-                style="@style/Widget.Sikuda.Chip"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Aktif" />
-
-            <com.google.android.material.chip.Chip
-                android:id="@+id/chipPasif"
-                style="@style/Widget.Sikuda.Chip"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Pasif" />
-
-            <com.google.android.material.chip.Chip
-                android:id="@+id/chipKeluar"
-                style="@style/Widget.Sikuda.Chip"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Keluar" />
-        </com.google.android.material.chip.ChipGroup>
-    </HorizontalScrollView>
-
-    <!-- Pintasan ke Tracking Aktivitas (sub-halaman menu Anggota) -->
-    <LinearLayout
-        android:id="@+id/btnTracking"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginHorizontal="20dp"
-        android:layout_marginTop="10dp"
-        android:background="@drawable/bg_input"
-        android:clickable="true"
-        android:focusable="true"
-        android:gravity="center_vertical"
-        android:orientation="horizontal"
-        android:padding="12dp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/scrollChip">
-
-        <FrameLayout
-            android:layout_width="34dp"
-            android:layout_height="34dp"
-            android:background="@drawable/bg_ikon_hijau">
-
+                android:layout_marginStart="10dp"
+                android:layout_weight="1"
+                android:fontFamily="@font/poppins_medium"
+                android:text="Lihat tracking aktivitas anggota"
+                android:textColor="@color/hijau_sawit"
+                android:textSize="12sp" />
+        
             <ImageView
-                android:layout_width="17dp"
-                android:layout_height="17dp"
-                android:layout_gravity="center"
+                android:layout_width="18dp"
+                android:layout_height="18dp"
                 android:importantForAccessibility="no"
-                android:src="@drawable/ic_activity"
+                android:src="@drawable/ic_arrow_right"
                 app:tint="@color/hijau_sawit" />
-        </FrameLayout>
+        </LinearLayout>
+        
+
+        <HorizontalScrollView
+            android:id="@+id/scrollChip"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingVertical="8dp"
+            android:clipToPadding="false"
+            android:paddingHorizontal="20dp"
+            android:scrollbars="none">
+        
+            <com.google.android.material.chip.ChipGroup
+                android:id="@+id/chipGroupStatus"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:checkedChip="@id/chipSemua"
+                app:selectionRequired="true"
+                app:singleLine="true"
+                app:singleSelection="true">
+        
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipSemua"
+                    style="@style/Widget.Sikuda.Chip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Semua" />
+        
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipAktif"
+                    style="@style/Widget.Sikuda.Chip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Aktif" />
+        
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipPasif"
+                    style="@style/Widget.Sikuda.Chip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Pasif" />
+        
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipKeluar"
+                    style="@style/Widget.Sikuda.Chip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Keluar" />
+            </com.google.android.material.chip.ChipGroup>
+        </HorizontalScrollView>
+
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <!-- [MATERI P11 - RECYCLERVIEW] -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvAnggota"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:paddingHorizontal="20dp"
+            android:paddingBottom="96dp"
+            android:scrollbars="vertical" />
 
         <TextView
-            android:layout_width="0dp"
+            android:id="@+id/txtKosong"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginStart="10dp"
-            android:layout_weight="1"
-            android:fontFamily="@font/poppins_medium"
-            android:text="Lihat tracking aktivitas anggota"
-            android:textColor="@color/hijau_sawit"
-            android:textSize="12sp" />
-
-        <ImageView
-            android:layout_width="18dp"
-            android:layout_height="18dp"
-            android:importantForAccessibility="no"
-            android:src="@drawable/ic_arrow_right"
-            app:tint="@color/hijau_sawit" />
-    </LinearLayout>
-
-    <!-- [MATERI P11 - RECYCLERVIEW] daftar anggota -->
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/rvAnggota"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:clipToPadding="false"
-        android:paddingHorizontal="20dp"
-        android:paddingBottom="90dp"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/btnTracking" />
-
-    <TextView
-        android:id="@+id/txtKosong"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginHorizontal="32dp"
-        android:layout_marginTop="40dp"
-        android:fontFamily="@font/poppins_regular"
-        android:gravity="center"
-        android:text="Belum ada data anggota."
-        android:textColor="@color/teks_muted"
-        android:textSize="13sp"
-        android:visibility="gone"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/btnTracking" />
+            android:layout_marginHorizontal="32dp"
+            android:layout_marginTop="40dp"
+            android:fontFamily="@font/poppins_regular"
+            android:gravity="center"
+            android:text="Belum ada data anggota."
+            android:textColor="@color/teks_muted"
+            android:textSize="13sp"
+            android:visibility="gone" />
+    </FrameLayout>
 
     <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
         android:id="@+id/fabAnggotaLama"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_margin="16dp"
+        android:layout_gravity="bottom|end"
         android:fontFamily="@font/poppins_medium"
         android:text="Anggota Lama"
         android:textAllCaps="false"
         android:textColor="@color/putih"
         app:backgroundTint="@color/oranye_tandan"
         app:icon="@drawable/ic_plus"
-        app:iconTint="@color/putih"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
-</androidx.constraintlayout.widget.ConstraintLayout>
+        app:iconTint="@color/putih" />
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

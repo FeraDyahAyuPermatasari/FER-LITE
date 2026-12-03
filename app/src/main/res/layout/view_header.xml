@@ -10,22 +10,40 @@
     app:shapeAppearanceOverlay="@style/ShapeAppearance.Sikuda.HeaderBawah"
     app:strokeWidth="0dp">
 
+    <!-- ConstraintLayout dipakai agar tinggi header mengikuti isi (toolbar + kolom cari),
+         bukan mengikuti ukuran asli foto. Foto & overlay ditarik setinggi isi (0dp). -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
     <ImageView
         android:id="@+id/imgFoto"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
         android:contentDescription="@string/desc_foto_sawit"
         android:scaleType="centerCrop"
-        android:src="@drawable/foto_kebun_sawit" />
+        android:src="@drawable/foto_kebun_sawit"
+        app:layout_constraintBottom_toBottomOf="@id/isiHeader"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
 
     <View
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:background="@drawable/bg_overlay_hijau" />
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:background="@drawable/bg_overlay_hijau"
+        app:layout_constraintBottom_toBottomOf="@id/isiHeader"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
 
     <LinearLayout
-        android:layout_width="match_parent"
+        android:id="@+id/isiHeader"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
         android:orientation="vertical"
         android:paddingHorizontal="20dp"
         android:paddingTop="12dp"
@@ -172,4 +190,5 @@
                 android:textSize="13sp" />
         </LinearLayout>
     </LinearLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
 </com.google.android.material.card.MaterialCardView>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Riwayat Simpanan satu anggota: saldo + daftar transaksi (klik untuk edit) -->
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
@@ -9,120 +9,120 @@
     android:fitsSystemWindows="true"
     tools:context=".sikuda.anggota.simpanan.RiwayatSimpananActivity">
 
-    <View
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:background="@color/latar"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+    <androidx.coordinatorlayout.widget.CoordinatorLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/latar">
 
-    <include
-        android:id="@+id/header"
-        layout="@layout/view_header"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        <!-- [MATERI P5 - COORDINATORLAYOUT & APPBARLAYOUT] header & saldo ikut tergulung saat halaman di-scroll -->
+        <com.google.android.material.appbar.AppBarLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/latar"
+            app:elevation="0dp">
 
-    <!-- Ringkasan saldo anggota -->
-    <LinearLayout
-        android:id="@+id/kartuSaldo"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginHorizontal="20dp"
-        android:layout_marginTop="14dp"
-        android:background="@drawable/bg_kartu_hijau"
-        android:elevation="3dp"
-        android:orientation="vertical"
-        android:padding="16dp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/header">
+            <include
+                android:id="@+id/header"
+                layout="@layout/view_header"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:layout_scrollFlags="scroll|enterAlways" />
 
-        <TextView
+            <LinearLayout
+                android:id="@+id/kartuSaldo"
+                app:layout_scrollFlags="scroll|enterAlways"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="20dp"
+                android:layout_marginTop="14dp"
+                android:layout_marginBottom="4dp"
+                android:background="@drawable/bg_kartu_hijau"
+                android:elevation="3dp"
+                android:orientation="vertical"
+                android:padding="16dp">
+    
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/poppins_regular"
+                    android:text="Saldo simpanan"
+                    android:textColor="@color/putih_80"
+                    android:textSize="11sp" />
+    
+                <TextView
+                    android:id="@+id/txtSaldo"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/poppins_bold"
+                    android:text="Rp 0"
+                    android:textColor="@color/putih"
+                    android:textSize="22sp" />
+    
+                <TextView
+                    android:id="@+id/txtRincian"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:fontFamily="@font/poppins_regular"
+                    android:text="Pokok Rp 0 · Wajib Rp 0 · Diambil Rp 0"
+                    android:textColor="@color/putih_80"
+                    android:textSize="11sp" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/txtJudulRiwayat"
+                style="@style/TextAppearance.Sikuda.JudulBagian"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="20dp"
+                android:paddingTop="14dp"
+                android:paddingBottom="6dp"
+                android:text="Riwayat transaksi · ketuk untuk mengedit" />
+        </com.google.android.material.appbar.AppBarLayout>
+
+
+        <!-- [MATERI P11 - RECYCLERVIEW] daftar transaksi simpanan -->
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            app:layout_behavior="@string/appbar_scrolling_view_behavior">
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvTransaksi"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:clipToPadding="false"
+                android:paddingHorizontal="20dp"
+                android:paddingBottom="96dp"
+                android:scrollbars="vertical" />
+
+            <TextView
+                android:id="@+id/txtKosong"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="32dp"
+                android:layout_marginTop="32dp"
+                android:fontFamily="@font/poppins_regular"
+                android:gravity="center"
+                android:text="Belum ada transaksi simpanan."
+                android:textColor="@color/teks_muted"
+                android:textSize="13sp"
+                android:visibility="gone" />
+        </FrameLayout>
+
+        <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
+            android:id="@+id/fabTambah"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:fontFamily="@font/poppins_regular"
-            android:text="Saldo simpanan"
-            android:textColor="@color/putih_80"
-            android:textSize="11sp" />
-
-        <TextView
-            android:id="@+id/txtSaldo"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:fontFamily="@font/poppins_bold"
-            android:text="Rp 0"
+            android:layout_margin="16dp"
+            android:layout_gravity="bottom|end"
+            android:fontFamily="@font/poppins_medium"
+            android:text="Tambah Transaksi"
+            android:textAllCaps="false"
             android:textColor="@color/putih"
-            android:textSize="22sp" />
+            app:backgroundTint="@color/oranye_tandan"
+            app:icon="@drawable/ic_plus"
+            app:iconTint="@color/putih" />
 
-        <TextView
-            android:id="@+id/txtRincian"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:fontFamily="@font/poppins_regular"
-            android:text="Pokok Rp 0 · Wajib Rp 0 · Diambil Rp 0"
-            android:textColor="@color/putih_80"
-            android:textSize="11sp" />
-    </LinearLayout>
-
-    <TextView
-        android:id="@+id/txtJudulRiwayat"
-        style="@style/TextAppearance.Sikuda.JudulBagian"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginHorizontal="20dp"
-        android:layout_marginTop="18dp"
-        android:text="Riwayat transaksi · ketuk untuk mengedit"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/kartuSaldo" />
-
-    <!-- [MATERI P11 - RECYCLERVIEW] daftar transaksi simpanan -->
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/rvTransaksi"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:clipToPadding="false"
-        android:paddingHorizontal="20dp"
-        android:paddingBottom="90dp"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/txtJudulRiwayat" />
-
-    <TextView
-        android:id="@+id/txtKosong"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginHorizontal="32dp"
-        android:layout_marginTop="32dp"
-        android:fontFamily="@font/poppins_regular"
-        android:gravity="center"
-        android:text="Belum ada transaksi simpanan."
-        android:textColor="@color/teks_muted"
-        android:textSize="13sp"
-        android:visibility="gone"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/txtJudulRiwayat" />
-
-    <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
-        android:id="@+id/fabTambah"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_margin="16dp"
-        android:fontFamily="@font/poppins_medium"
-        android:text="Tambah Transaksi"
-        android:textAllCaps="false"
-        android:textColor="@color/putih"
-        app:backgroundTint="@color/oranye_tandan"
-        app:icon="@drawable/ic_plus"
-        app:iconTint="@color/putih"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
-</androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.coordinatorlayout.widget.CoordinatorLayout>
+</FrameLayout>

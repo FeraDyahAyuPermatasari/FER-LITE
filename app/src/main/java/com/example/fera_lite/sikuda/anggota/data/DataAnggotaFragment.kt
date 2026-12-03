@@ -27,7 +27,7 @@ import kotlinx.coroutines.launch
 // Klik anggota -> Detail Anggota (edit, ubah status, hapus, riwayat simpanan).
 class DataAnggotaFragment : Fragment() {
 
-    // [MATERI P7] Langkah 5: definisikan binding di fragment
+    // [MATERI P3 - VIEWBINDING] & [MATERI P7] Langkah 5: definisikan binding di fragment
     private var _binding: FragmentDataAnggotaBinding? = null
     private val binding get() = _binding!!
 

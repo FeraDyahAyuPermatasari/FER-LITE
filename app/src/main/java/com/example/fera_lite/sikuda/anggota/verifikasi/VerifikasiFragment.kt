@@ -21,6 +21,7 @@ import kotlinx.coroutines.launch
 // dan daftar pengajuan per status memakai TabLayout + ViewPager2 (Materi P11).
 class VerifikasiFragment : Fragment() {
 
+    // [MATERI P3 - VIEWBINDING] akses komponen layout tanpa findViewById
     private var _binding: FragmentVerifikasiBinding? = null
     private val binding get() = _binding!!
 

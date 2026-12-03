@@ -8,6 +8,7 @@ import com.example.fera_lite.sikuda.auth.login.LoginActivity
 
 // [QUIZ P8 - SOAL 2] Halaman informasi setelah data tersimpan.
 class RegistrasiBerhasilActivity : AppCompatActivity() {
+    // [MATERI P3 - VIEWBINDING] akses komponen layout tanpa findViewById
     private lateinit var binding: ActivityRegistrasiBerhasilBinding
 
     override fun onCreate(savedInstanceState: Bundle?) {

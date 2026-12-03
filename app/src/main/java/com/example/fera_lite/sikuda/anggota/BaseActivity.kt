@@ -21,6 +21,7 @@ import com.example.fera_lite.sikuda.anggota.verifikasi.VerifikasiFragment
 // =====================================================================
 class BaseActivity : AppCompatActivity() {
 
+    // [MATERI P3 - VIEWBINDING] akses komponen layout tanpa findViewById
     private lateinit var binding: ActivityBaseBinding
 
     override fun onCreate(savedInstanceState: Bundle?) {

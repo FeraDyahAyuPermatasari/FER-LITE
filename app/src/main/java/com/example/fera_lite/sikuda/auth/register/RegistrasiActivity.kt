@@ -14,6 +14,7 @@ import kotlinx.coroutines.launch
 // Akun hasil registrasi disimpan ke tabel "pengguna" (Room) sebagai Admin Keanggotaan,
 // sehingga bisa dipakai login dan diubah di menu Pengaturan.
 class RegistrasiActivity : AppCompatActivity() {
+    // [MATERI P3 - VIEWBINDING] akses komponen layout tanpa findViewById
     private lateinit var binding: ActivityRegistrasiBinding
 
     override fun onCreate(savedInstanceState: Bundle?) {

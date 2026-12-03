@@ -1,257 +1,253 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Laporan Data Anggota (pengganti menu "Cetak laporan" di Beranda)
-     Rekap jumlah anggota per status + daftar anggota, dapat diunduh sebagai PDF. -->
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- Laporan Data Anggota (pengganti Cetak laporan): rekap per status + daftar, unduh PDF / Excel / Word -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/hijau_tua"
     android:fitsSystemWindows="true"
+    android:orientation="vertical"
     tools:context=".sikuda.anggota.laporan.LaporanAnggotaActivity">
 
-    <View
-        android:layout_width="0dp"
-        android:layout_height="0dp"
+<androidx.coordinatorlayout.widget.CoordinatorLayout
+    android:layout_width="match_parent"
+    android:layout_height="0dp"
+    android:layout_weight="1"
+    android:background="@color/latar">
+
+    <!-- [MATERI P5 - COORDINATORLAYOUT & APPBARLAYOUT] header ikut tergulung saat daftar di-scroll,
+         filter tetap menempel di atas -->
+    <com.google.android.material.appbar.AppBarLayout
+        android:id="@+id/appBar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
         android:background="@color/latar"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        app:elevation="0dp">
 
-    <include
-        android:id="@+id/header"
-        layout="@layout/view_header"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
-
-    <!-- Rekap jumlah anggota per status -->
-    <LinearLayout
-        android:id="@+id/barisRekap"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="14dp"
-        android:orientation="horizontal"
-        android:paddingHorizontal="20dp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/header">
+        <include
+            android:id="@+id/header"
+            layout="@layout/view_header"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:layout_scrollFlags="scroll|enterAlways" />
 
         <LinearLayout
-            android:layout_width="0dp"
+            app:layout_scrollFlags="scroll|enterAlways"
+            android:id="@+id/barisRekap"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:background="@drawable/bg_kartu"
-            android:gravity="center_horizontal"
-            android:orientation="vertical"
-            android:paddingVertical="10dp">
-
-            <TextView
-                android:id="@+id/txtTotal"
-                android:layout_width="wrap_content"
+            android:paddingTop="14dp"
+            android:orientation="horizontal"
+            android:paddingHorizontal="20dp">
+        
+            <LinearLayout
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:fontFamily="@font/poppins_bold"
-                android:text="0"
-                android:textColor="@color/teks_utama"
-                android:textSize="18sp" />
-
-            <TextView
-                android:layout_width="wrap_content"
+                android:layout_weight="1"
+                android:background="@drawable/bg_kartu"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:paddingVertical="10dp">
+        
+                <TextView
+                    android:id="@+id/txtTotal"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/poppins_bold"
+                    android:text="0"
+                    android:textColor="@color/teks_utama"
+                    android:textSize="18sp" />
+        
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/poppins_regular"
+                    android:text="Total"
+                    android:textColor="@color/teks_muted"
+                    android:textSize="10sp" />
+            </LinearLayout>
+        
+            <LinearLayout
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:fontFamily="@font/poppins_regular"
-                android:text="Total"
-                android:textColor="@color/teks_muted"
-                android:textSize="10sp" />
+                android:layout_weight="1"
+                android:layout_marginStart="8dp"
+                android:background="@drawable/bg_kartu"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:paddingVertical="10dp">
+        
+                <TextView
+                    android:id="@+id/txtAktif"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/poppins_bold"
+                    android:text="0"
+                    android:textColor="@color/hijau_sawit"
+                    android:textSize="18sp" />
+        
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/poppins_regular"
+                    android:text="Aktif"
+                    android:textColor="@color/teks_muted"
+                    android:textSize="10sp" />
+            </LinearLayout>
+        
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="8dp"
+                android:background="@drawable/bg_kartu"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:paddingVertical="10dp">
+        
+                <TextView
+                    android:id="@+id/txtPasif"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/poppins_bold"
+                    android:text="0"
+                    android:textColor="@color/emas_minyak"
+                    android:textSize="18sp" />
+        
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/poppins_regular"
+                    android:text="Pasif"
+                    android:textColor="@color/teks_muted"
+                    android:textSize="10sp" />
+            </LinearLayout>
+        
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="8dp"
+                android:background="@drawable/bg_kartu"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:paddingVertical="10dp">
+        
+                <TextView
+                    android:id="@+id/txtKeluar"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/poppins_bold"
+                    android:text="0"
+                    android:textColor="@color/bahaya"
+                    android:textSize="18sp" />
+        
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/poppins_regular"
+                    android:text="Keluar"
+                    android:textColor="@color/teks_muted"
+                    android:textSize="10sp" />
+            </LinearLayout>
+        
         </LinearLayout>
 
-        <LinearLayout
-            android:layout_width="0dp"
+        <HorizontalScrollView
+            android:id="@+id/scrollChip"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:layout_marginStart="8dp"
-            android:background="@drawable/bg_kartu"
-            android:gravity="center_horizontal"
-            android:orientation="vertical"
-            android:paddingVertical="10dp">
-
-            <TextView
-                android:id="@+id/txtAktif"
+            android:paddingVertical="8dp"
+            android:clipToPadding="false"
+            android:paddingHorizontal="20dp"
+            android:scrollbars="none">
+        
+            <com.google.android.material.chip.ChipGroup
+                android:id="@+id/chipGroupStatus"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:fontFamily="@font/poppins_bold"
-                android:text="0"
-                android:textColor="@color/hijau_sawit"
-                android:textSize="18sp" />
+                app:checkedChip="@id/chipSemua"
+                app:selectionRequired="true"
+                app:singleLine="true"
+                app:singleSelection="true">
+        
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipSemua"
+                    style="@style/Widget.Sikuda.Chip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Semua" />
+        
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipAktif"
+                    style="@style/Widget.Sikuda.Chip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Aktif" />
+        
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipPasif"
+                    style="@style/Widget.Sikuda.Chip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Pasif" />
+        
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipKeluar"
+                    style="@style/Widget.Sikuda.Chip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Keluar" />
+            </com.google.android.material.chip.ChipGroup>
+        </HorizontalScrollView>
 
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:fontFamily="@font/poppins_regular"
-                android:text="Aktif"
-                android:textColor="@color/teks_muted"
-                android:textSize="10sp" />
-        </LinearLayout>
+    </com.google.android.material.appbar.AppBarLayout>
 
-        <LinearLayout
-            android:layout_width="0dp"
+    <!-- [MATERI P11 - RECYCLERVIEW] -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvLaporan"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:paddingHorizontal="20dp"
+            android:paddingBottom="16dp"
+            android:scrollbars="vertical" />
+
+        <TextView
+            android:id="@+id/txtKosong"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:layout_marginStart="8dp"
-            android:background="@drawable/bg_kartu"
-            android:gravity="center_horizontal"
-            android:orientation="vertical"
-            android:paddingVertical="10dp">
-
-            <TextView
-                android:id="@+id/txtPasif"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:fontFamily="@font/poppins_bold"
-                android:text="0"
-                android:textColor="@color/emas_minyak"
-                android:textSize="18sp" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:fontFamily="@font/poppins_regular"
-                android:text="Pasif"
-                android:textColor="@color/teks_muted"
-                android:textSize="10sp" />
-        </LinearLayout>
-
-        <LinearLayout
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:layout_marginStart="8dp"
-            android:background="@drawable/bg_kartu"
-            android:gravity="center_horizontal"
-            android:orientation="vertical"
-            android:paddingVertical="10dp">
-
-            <TextView
-                android:id="@+id/txtKeluar"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:fontFamily="@font/poppins_bold"
-                android:text="0"
-                android:textColor="@color/bahaya"
-                android:textSize="18sp" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:fontFamily="@font/poppins_regular"
-                android:text="Keluar"
-                android:textColor="@color/teks_muted"
-                android:textSize="10sp" />
-        </LinearLayout>
-
-    </LinearLayout>
-
-    <!-- [MATERI P10 - CHIP & CHIPGROUP] isi laporan sesuai filter -->
-    <HorizontalScrollView
-        android:id="@+id/scrollChip"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="10dp"
-        android:clipToPadding="false"
-        android:paddingHorizontal="20dp"
-        android:scrollbars="none"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/barisRekap">
-
-        <com.google.android.material.chip.ChipGroup
-            android:id="@+id/chipGroupStatus"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            app:checkedChip="@id/chipSemua"
-            app:selectionRequired="true"
-            app:singleLine="true"
-            app:singleSelection="true">
-
-            <com.google.android.material.chip.Chip
-                android:id="@+id/chipSemua"
-                style="@style/Widget.Sikuda.Chip"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Semua" />
-
-            <com.google.android.material.chip.Chip
-                android:id="@+id/chipAktif"
-                style="@style/Widget.Sikuda.Chip"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Aktif" />
-
-            <com.google.android.material.chip.Chip
-                android:id="@+id/chipPasif"
-                style="@style/Widget.Sikuda.Chip"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Pasif" />
-
-            <com.google.android.material.chip.Chip
-                android:id="@+id/chipKeluar"
-                style="@style/Widget.Sikuda.Chip"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Keluar" />
-        </com.google.android.material.chip.ChipGroup>
-    </HorizontalScrollView>
-
-    <!-- [MATERI P11 - RECYCLERVIEW] isi laporan -->
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/rvLaporan"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:clipToPadding="false"
-        android:paddingHorizontal="20dp"
-        android:paddingBottom="12dp"
-        app:layout_constraintBottom_toTopOf="@id/barTombol"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/scrollChip" />
-
-    <TextView
-        android:id="@+id/txtKosong"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginHorizontal="32dp"
-        android:layout_marginTop="40dp"
-        android:fontFamily="@font/poppins_regular"
-        android:gravity="center"
-        android:text="Tidak ada data untuk dilaporkan."
-        android:textColor="@color/teks_muted"
-        android:textSize="13sp"
-        android:visibility="gone"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/scrollChip" />
-
+            android:layout_marginHorizontal="32dp"
+            android:layout_marginTop="40dp"
+            android:fontFamily="@font/poppins_regular"
+            android:gravity="center"
+            android:text="Tidak ada data untuk dilaporkan."
+            android:textColor="@color/teks_muted"
+            android:textSize="13sp"
+            android:visibility="gone" />
+    </FrameLayout>
+</androidx.coordinatorlayout.widget.CoordinatorLayout>
     <LinearLayout
         android:id="@+id/barTombol"
-        android:layout_width="0dp"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="@color/latar"
         android:orientation="vertical"
         android:paddingHorizontal="20dp"
-        android:paddingVertical="14dp"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent">
+        android:paddingVertical="12dp">
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnUnduhPdf"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Unduh Laporan PDF"
+            android:text="Unduh Laporan (PDF / Excel / Word)"
             app:icon="@drawable/ic_download"
             app:iconGravity="textStart" />
     </LinearLayout>
-</androidx.constraintlayout.widget.ConstraintLayout>
+</LinearLayout>

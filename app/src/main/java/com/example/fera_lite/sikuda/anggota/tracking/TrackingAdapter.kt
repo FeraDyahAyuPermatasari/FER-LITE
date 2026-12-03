@@ -12,6 +12,7 @@ class TrackingAdapter(
     private val onItemClick: (TrackingModel) -> Unit
 ) : RecyclerView.Adapter<TrackingAdapter.TrackingViewHolder>() {
 
+    // [MATERI P3 - VIEWBINDING] akses view item tanpa findViewById
     inner class TrackingViewHolder(val binding: ItemTrackingBinding) :
         RecyclerView.ViewHolder(binding.root)
 

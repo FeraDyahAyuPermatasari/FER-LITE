@@ -12,6 +12,7 @@ import com.example.fera_lite.sikuda.web.WebViewActivity
 // Halaman awal SIKUDA (Guest) - tanpa Toolbar
 class MainActivity : AppCompatActivity() {
 
+    // [MATERI P3 - VIEWBINDING] akses komponen layout tanpa findViewById
     private lateinit var binding: ActivitySikudaMainBinding
 
     override fun onCreate(savedInstanceState: Bundle?) {

@@ -15,10 +15,8 @@ interface PenggunaDao {
     @Update
     suspend fun update(pengguna: PenggunaEntity)
 
-    @Query("SELECT * FROM pengguna WHERE username = :username AND password = :password LIMIT 1")
-    suspend fun login(username: String, password: String): PenggunaEntity?
-
-    @Query("SELECT * FROM pengguna WHERE username = :username LIMIT 1")
+    // COLLATE NOCASE: username tidak membedakan huruf besar/kecil ("Admin" = "admin")
+    @Query("SELECT * FROM pengguna WHERE username = :username COLLATE NOCASE LIMIT 1")
     suspend fun cariUsername(username: String): PenggunaEntity?
 
     @Query("SELECT * FROM pengguna WHERE id = :id LIMIT 1")

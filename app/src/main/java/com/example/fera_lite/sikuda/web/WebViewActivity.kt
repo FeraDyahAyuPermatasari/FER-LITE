@@ -10,6 +10,7 @@ import com.example.fera_lite.databinding.ActivityWebViewBinding
 
 class WebViewActivity : AppCompatActivity() {
 
+    // [MATERI P3 - VIEWBINDING] akses komponen layout tanpa findViewById
     private lateinit var binding: ActivityWebViewBinding
 
     override fun onCreate(savedInstanceState: Bundle?) {

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- [MATERI P7 - FRAGMENT] A4 · Antrian Verifikasi (menu Verifikasi)
      Statistik hari ini + [MATERI P11] TabLayout & ViewPager2 (Menunggu / Diterima / Ditolak) -->
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
@@ -9,180 +9,177 @@
     android:background="@color/latar"
     tools:context=".sikuda.anggota.verifikasi.VerifikasiFragment">
 
-    <include
-        android:id="@+id/header"
-        layout="@layout/view_header"
-        android:layout_width="0dp"
+    <!-- [MATERI P5 - COORDINATORLAYOUT & APPBARLAYOUT] header & statistik tergulung, tab tetap di atas -->
+    <com.google.android.material.appbar.AppBarLayout
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        android:background="@color/latar"
+        app:elevation="0dp">
 
-    <!-- Statistik: menunggu, diterima hari ini, ditolak hari ini -->
-    <LinearLayout
-        android:id="@+id/barisStatistik"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="14dp"
-        android:orientation="horizontal"
-        android:paddingHorizontal="20dp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/header">
+        <include
+            android:id="@+id/header"
+            layout="@layout/view_header"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:layout_scrollFlags="scroll|enterAlways" />
 
         <LinearLayout
-            android:layout_width="0dp"
+            app:layout_scrollFlags="scroll|enterAlways"
+            android:id="@+id/barisStatistik"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:background="@drawable/bg_kartu"
-            android:orientation="vertical"
-            android:padding="12dp">
-
-            <FrameLayout
-                android:layout_width="28dp"
-                android:layout_height="28dp"
-                android:background="@drawable/bg_ikon_oranye">
-
-                <ImageView
-                    android:layout_width="15dp"
-                    android:layout_height="15dp"
-                    android:layout_gravity="center"
-                    android:importantForAccessibility="no"
-                    android:src="@drawable/ic_clock"
-                    app:tint="@color/oranye_tandan" />
-            </FrameLayout>
-
-            <TextView
-                android:id="@+id/txtJumlahMenunggu"
-                android:layout_width="wrap_content"
+            android:paddingTop="14dp"
+            android:orientation="horizontal"
+            android:paddingHorizontal="20dp">
+        
+            <LinearLayout
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
-                android:fontFamily="@font/poppins_bold"
-                android:text="0"
-                android:textColor="@color/oranye_tandan"
-                android:textSize="20sp" />
-
-            <TextView
-                android:layout_width="wrap_content"
+                android:layout_weight="1"
+                android:background="@drawable/bg_kartu"
+                android:orientation="vertical"
+                android:padding="12dp">
+        
+                <FrameLayout
+                    android:layout_width="28dp"
+                    android:layout_height="28dp"
+                    android:background="@drawable/bg_ikon_oranye">
+        
+                    <ImageView
+                        android:layout_width="15dp"
+                        android:layout_height="15dp"
+                        android:layout_gravity="center"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_clock"
+                        app:tint="@color/oranye_tandan" />
+                </FrameLayout>
+        
+                <TextView
+                    android:id="@+id/txtJumlahMenunggu"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:fontFamily="@font/poppins_bold"
+                    android:text="0"
+                    android:textColor="@color/oranye_tandan"
+                    android:textSize="20sp" />
+        
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/poppins_regular"
+                    android:text="Menunggu"
+                    android:textColor="@color/teks_muted"
+                    android:textSize="10sp" />
+            </LinearLayout>
+        
+            <LinearLayout
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:fontFamily="@font/poppins_regular"
-                android:text="Menunggu"
-                android:textColor="@color/teks_muted"
-                android:textSize="10sp" />
+                android:layout_marginStart="10dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_kartu"
+                android:orientation="vertical"
+                android:padding="12dp">
+        
+                <FrameLayout
+                    android:layout_width="28dp"
+                    android:layout_height="28dp"
+                    android:background="@drawable/bg_ikon_hijau">
+        
+                    <ImageView
+                        android:layout_width="15dp"
+                        android:layout_height="15dp"
+                        android:layout_gravity="center"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_check"
+                        app:tint="@color/hijau_sawit" />
+                </FrameLayout>
+        
+                <TextView
+                    android:id="@+id/txtJumlahDiterima"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:fontFamily="@font/poppins_bold"
+                    android:text="0"
+                    android:textColor="@color/hijau_sawit"
+                    android:textSize="20sp" />
+        
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/poppins_regular"
+                    android:text="Diterima hari ini"
+                    android:textColor="@color/teks_muted"
+                    android:textSize="10sp" />
+            </LinearLayout>
+        
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_kartu"
+                android:orientation="vertical"
+                android:padding="12dp">
+        
+                <FrameLayout
+                    android:layout_width="28dp"
+                    android:layout_height="28dp"
+                    android:background="@drawable/bg_ikon_merah">
+        
+                    <ImageView
+                        android:layout_width="15dp"
+                        android:layout_height="15dp"
+                        android:layout_gravity="center"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_x"
+                        app:tint="@color/bahaya" />
+                </FrameLayout>
+        
+                <TextView
+                    android:id="@+id/txtJumlahDitolak"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:fontFamily="@font/poppins_bold"
+                    android:text="0"
+                    android:textColor="@color/bahaya"
+                    android:textSize="20sp" />
+        
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/poppins_regular"
+                    android:text="Ditolak hari ini"
+                    android:textColor="@color/teks_muted"
+                    android:textSize="10sp" />
+            </LinearLayout>
         </LinearLayout>
 
-        <LinearLayout
-            android:layout_width="0dp"
+        <!-- [MATERI P11 - TABLAYOUT] -->
+        <com.google.android.material.tabs.TabLayout
+            android:id="@+id/tabLayout"
+            android:layout_width="match_parent"
+            android:background="@color/latar"
             android:layout_height="wrap_content"
-            android:layout_marginStart="10dp"
-            android:layout_weight="1"
-            android:background="@drawable/bg_kartu"
-            android:orientation="vertical"
-            android:padding="12dp">
-
-            <FrameLayout
-                android:layout_width="28dp"
-                android:layout_height="28dp"
-                android:background="@drawable/bg_ikon_hijau">
-
-                <ImageView
-                    android:layout_width="15dp"
-                    android:layout_height="15dp"
-                    android:layout_gravity="center"
-                    android:importantForAccessibility="no"
-                    android:src="@drawable/ic_check"
-                    app:tint="@color/hijau_sawit" />
-            </FrameLayout>
-
-            <TextView
-                android:id="@+id/txtJumlahDiterima"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
-                android:fontFamily="@font/poppins_bold"
-                android:text="0"
-                android:textColor="@color/hijau_sawit"
-                android:textSize="20sp" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:fontFamily="@font/poppins_regular"
-                android:text="Diterima hari ini"
-                android:textColor="@color/teks_muted"
-                android:textSize="10sp" />
-        </LinearLayout>
-
-        <LinearLayout
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="10dp"
-            android:layout_weight="1"
-            android:background="@drawable/bg_kartu"
-            android:orientation="vertical"
-            android:padding="12dp">
-
-            <FrameLayout
-                android:layout_width="28dp"
-                android:layout_height="28dp"
-                android:background="@drawable/bg_ikon_merah">
-
-                <ImageView
-                    android:layout_width="15dp"
-                    android:layout_height="15dp"
-                    android:layout_gravity="center"
-                    android:importantForAccessibility="no"
-                    android:src="@drawable/ic_x"
-                    app:tint="@color/bahaya" />
-            </FrameLayout>
-
-            <TextView
-                android:id="@+id/txtJumlahDitolak"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
-                android:fontFamily="@font/poppins_bold"
-                android:text="0"
-                android:textColor="@color/bahaya"
-                android:textSize="20sp" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:fontFamily="@font/poppins_regular"
-                android:text="Ditolak hari ini"
-                android:textColor="@color/teks_muted"
-                android:textSize="10sp" />
-        </LinearLayout>
-    </LinearLayout>
-
-    <!-- [MATERI P11 - TABLAYOUT] -->
-    <com.google.android.material.tabs.TabLayout
-        android:id="@+id/tabLayout"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginHorizontal="20dp"
-        android:layout_marginTop="12dp"
-        android:background="@android:color/transparent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/barisStatistik"
-        app:tabGravity="fill"
-        app:tabIndicatorColor="@color/oranye_tandan"
-        app:tabIndicatorFullWidth="false"
-        app:tabMode="fixed"
-        app:tabRippleColor="@android:color/transparent"
-        app:tabSelectedTextColor="@color/hijau_sawit"
-        app:tabTextAppearance="@style/TextAppearance.Sikuda.Tab"
-        app:tabTextColor="@color/teks_muted" />
+            android:layout_marginHorizontal="20dp"
+            android:layout_marginTop="8dp"
+            app:tabGravity="fill"
+            app:tabIndicatorColor="@color/oranye_tandan"
+            app:tabIndicatorFullWidth="false"
+            app:tabMode="fixed"
+            app:tabRippleColor="@android:color/transparent"
+            app:tabSelectedTextColor="@color/hijau_sawit"
+            app:tabTextAppearance="@style/TextAppearance.Sikuda.Tab"
+            app:tabTextColor="@color/teks_muted" />
+    </com.google.android.material.appbar.AppBarLayout>
 
     <!-- [MATERI P11 - VIEWPAGER2] isi setiap tab -->
     <androidx.viewpager2.widget.ViewPager2
         android:id="@+id/viewPager"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/tabLayout" />
-</androidx.constraintlayout.widget.ConstraintLayout>
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior" />
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

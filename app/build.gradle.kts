@@ -49,6 +49,10 @@ dependencies {
     implementation("androidx.viewpager2:viewpager2:1.1.0")
     // [MATERI P10 - GRIDLAYOUT] menu cepat di Beranda
     implementation("androidx.gridlayout:gridlayout:1.0.0")
+    // [MATERI P10 - GLIDE] menampilkan gambar dari URL (foto profil admin)
+    implementation("com.github.bumptech.glide:glide:4.16.0")
+    // [MATERI P11 - DOTSINDICATOR] indikator halaman pada Onboarding
+    implementation("com.tbuonomo:dotsindicator:5.1.0")
     implementation(libs.androidx.activity.ktx)
     implementation(libs.androidx.appcompat)
     implementation(libs.androidx.constraintlayout)

@@ -25,8 +25,10 @@ import com.example.fera_lite.sikuda.anggota.tracking.TrackingFragment
 import com.example.fera_lite.sikuda.data.AppDatabase
 import com.example.fera_lite.sikuda.data.entity.AktivitasEntity
 import com.example.fera_lite.sikuda.data.entity.AnggotaEntity
+import com.example.fera_lite.sikuda.data.entity.SimpananEntity
 import com.example.fera_lite.sikuda.guest.beranda.MainActivity
 import com.example.fera_lite.sikuda.profil.ProfilDeveloperActivity
+import com.example.fera_lite.sikuda.util.Avatar
 import com.example.fera_lite.sikuda.util.Format
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import kotlinx.coroutines.launch
@@ -35,11 +37,12 @@ import java.util.Calendar
 import java.util.Locale
 
 // [MATERI P7 - FRAGMENT] A1 · Dashboard Admin Keanggotaan (menu Beranda)
-// Ringkasan: total anggota (aktif/pasif/keluar), anggota baru bulan ini, menunggu verifikasi,
-// grafik pertumbuhan 12 bulan dan 5 aktivitas terbaru. Semua data dari Room.
+// Ringkasan: total anggota (aktif/pasif/keluar), pengajuan yang menunggu verifikasi, anggota baru,
+// total simpanan, grafik anggota baru per bulan (6 bulan), diagram komposisi status
+// dan 5 aktivitas terbaru. Semua data dari Room.
 class BerandaFragment : Fragment() {
 
-    // [MATERI P7] Langkah 5: definisikan binding di fragment
+    // [MATERI P3 - VIEWBINDING] & [MATERI P7] Langkah 5: definisikan binding di fragment
     private var _binding: FragmentBerandaBinding? = null
     private val binding get() = _binding!!
 
@@ -100,6 +103,16 @@ class BerandaFragment : Fragment() {
             startActivity(Intent(requireContext(), LaporanAnggotaActivity::class.java))
         }
 
+        // Kartu total simpanan -> menu Simpanan
+        binding.kartuSimpanan.setOnClickListener {
+            (requireActivity() as BaseActivity).bukaMenu(R.id.simpanan)
+        }
+
+        // Foto profil -> Pengaturan akun
+        binding.imgAvatar.setOnClickListener {
+            startActivity(Intent(requireContext(), PengaturanActivity::class.java))
+        }
+
         binding.btnPengaturan.setOnClickListener {
             startActivity(Intent(requireContext(), PengaturanActivity::class.java))
         }
@@ -118,30 +131,79 @@ class BerandaFragment : Fragment() {
         super.onResume()
         // Nama bisa berubah dari menu Pengaturan
         val sharedPref = requireContext().getSharedPreferences("user_pref", Context.MODE_PRIVATE)
-        binding.txtSapaan.text = getString(R.string.sapaan, sharedPref.getString("nama", "Admin") ?: "Admin")
+        val namaAkun = sharedPref.getString("nama", "Admin") ?: "Admin"
+        binding.txtSapaan.text = getString(R.string.sapaan, namaAkun)
+        // [MATERI P10 - GLIDE] foto profil admin
+        Avatar.tampilkan(binding.imgAvatar, namaAkun)
         muatRingkasan()
     }
 
     private fun muatRingkasan() {
         lifecycleScope.launch {
+            // [MATERI P13 - ROOM] semua angka Beranda dihitung dari database
             val dao = db.anggotaDao()
             val aktif = dao.hitungStatus(AnggotaEntity.STATUS_AKTIF)
             val pasif = dao.hitungStatus(AnggotaEntity.STATUS_PASIF)
             val keluar = dao.hitungStatus(AnggotaEntity.STATUS_KELUAR)
             val menunggu = dao.hitungStatus(AnggotaEntity.STATUS_MENUNGGU)
             val baru = dao.hitungAnggotaBaruSejak(Format.awalBulanIni())
+            val awalHari = Format.awalHariIni()
+            val diverifikasiHariIni = dao.hitungVerifikasiSejak(AnggotaEntity.STATUS_AKTIF, awalHari) +
+                dao.hitungVerifikasiSejak(AnggotaEntity.STATUS_DITOLAK, awalHari)
             val anggotaResmi = dao.getAnggotaResmi()
+            val simpananDao = db.simpananDao()
+            val pokok = simpananDao.totalJenis(SimpananEntity.JENIS_POKOK) ?: 0L
+            val wajib = simpananDao.totalJenis(SimpananEntity.JENIS_WAJIB) ?: 0L
+            val diambil = simpananDao.totalJenis(SimpananEntity.JENIS_PENGAMBILAN) ?: 0L
             val aktivitas = db.aktivitasDao().terbaru(5)
 
             if (_binding == null) return@launch
+            val total = aktif + pasif + keluar
 
-            binding.txtTotalAnggota.text = Format.angka(aktif + pasif + keluar)
-            binding.txtKomposisi.text = "● Aktif $aktif    ● Pasif $pasif · Keluar $keluar"
-            binding.txtAnggotaBaru.text = baru.toString()
+            // Kartu ringkasan di header
+            binding.txtTotalAnggota.text = Format.angka(total)
+            binding.txtKomposisi.text = "Aktif $aktif · Pasif $pasif · Keluar $keluar"
+            binding.txtBadgeBaru.text = "+$baru bln ini"
+
+            // Banner perlu tindakan
+            if (menunggu > 0) {
+                binding.txtJudulTindakan.text = "Perlu tindakan"
+                binding.txtInfoTindakan.text = "$menunggu pengajuan menunggu verifikasi"
+                binding.wadahIkonTindakan.setBackgroundResource(R.drawable.bg_ikon_oranye)
+                binding.imgIkonTindakan.setImageResource(R.drawable.ic_bell)
+                binding.imgIkonTindakan.setColorFilter(warna(R.color.oranye_tandan))
+                binding.txtMenunggu.visibility = View.VISIBLE
+            } else {
+                binding.txtJudulTindakan.text = "Semua pengajuan sudah diproses"
+                binding.txtInfoTindakan.text = "Tidak ada calon anggota yang menunggu"
+                binding.wadahIkonTindakan.setBackgroundResource(R.drawable.bg_ikon_hijau)
+                binding.imgIkonTindakan.setImageResource(R.drawable.ic_check)
+                binding.imgIkonTindakan.setColorFilter(warna(R.color.hijau_sawit))
+                binding.txtMenunggu.visibility = View.GONE
+            }
             binding.txtMenunggu.text = menunggu.toString()
-            aturBobot(binding.barAktif, aktif)
-            aturBobot(binding.barPasif, pasif)
-            aturBobot(binding.barKeluar, keluar)
+
+            // Statistik singkat
+            binding.txtAnggotaBaru.text = baru.toString()
+            binding.txtDiterimaHariIni.text = diverifikasiHariIni.toString()
+            binding.txtAktifPersen.text = "${persen(aktif, total)}%"
+
+            // Total simpanan = pokok + wajib - pengambilan
+            binding.txtTotalSimpanan.text = Format.rupiah(pokok + wajib - diambil)
+            binding.txtRincianSimpanan.text =
+                "Pokok ${Format.rupiah(pokok)} · Wajib ${Format.rupiah(wajib)} · Diambil ${Format.rupiah(diambil)}"
+
+            // Diagram komposisi + keterangan
+            binding.diagramKomposisi.aturData(
+                listOf(
+                    aktif to warna(R.color.hijau_sawit),
+                    pasif to warna(R.color.emas_minyak),
+                    keluar to warna(R.color.bahaya)
+                )
+            )
+            binding.txtLegendaAktif.text = "$aktif · ${persen(aktif, total)}%"
+            binding.txtLegendaPasif.text = "$pasif · ${persen(pasif, total)}%"
+            binding.txtLegendaKeluar.text = "$keluar · ${persen(keluar, total)}%"
 
             gambarGrafik(anggotaResmi)
 
@@ -152,60 +214,97 @@ class BerandaFragment : Fragment() {
         }
     }
 
-    // Lebar batang komposisi sebanding dengan jumlah anggota
-    private fun aturBobot(view: View, nilai: Int) {
-        val params = view.layoutParams as LinearLayout.LayoutParams
-        params.weight = nilai.toFloat()
-        view.layoutParams = params
-    }
+    private fun persen(nilai: Int, total: Int): Int =
+        if (total == 0) 0 else Math.round(nilai * 100f / total)
 
-    // Grafik batang jumlah anggota (kumulatif) pada akhir setiap bulan, 12 bulan terakhir
+    private fun warna(id: Int): Int = ContextCompat.getColor(requireContext(), id)
+
+    // Grafik batang "Anggota baru per bulan": jumlah anggota yang DITERIMA pada setiap bulan
+    // (6 bulan terakhir). Angka di atas batang = jumlah anggota baru bulan tersebut.
     private fun gambarGrafik(anggotaResmi: List<AnggotaEntity>) {
         val wadah = binding.wadahGrafik
         val wadahLabel = binding.wadahLabelBulan
         wadah.removeAllViews()
         wadahLabel.removeAllViews()
 
+        val jumlahBulan = 6
         val formatBulan = SimpleDateFormat("MMM", Locale.forLanguageTag("id-ID"))
-        val akhirBulan = mutableListOf<Long>()
+        val formatBulanPanjang = SimpleDateFormat("MMMM yyyy", Locale.forLanguageTag("id-ID"))
         val labelBulan = mutableListOf<String>()
-        for (i in 11 downTo 0) {
-            val c = Calendar.getInstance()
-            c.add(Calendar.MONTH, -i)
-            labelBulan.add(formatBulan.format(c.time))
-            c.set(Calendar.DAY_OF_MONTH, c.getActualMaximum(Calendar.DAY_OF_MONTH))
-            c.set(Calendar.HOUR_OF_DAY, 23)
-            c.set(Calendar.MINUTE, 59)
-            akhirBulan.add(c.timeInMillis)
+        val namaBulan = mutableListOf<String>()
+        val jumlahPerBulan = mutableListOf<Int>()
+
+        for (i in jumlahBulan - 1 downTo 0) {
+            // Batas awal & akhir bulan ke-i sebelum bulan ini
+            val awal = Calendar.getInstance()
+            awal.add(Calendar.MONTH, -i)
+            awal.set(Calendar.DAY_OF_MONTH, 1)
+            awal.set(Calendar.HOUR_OF_DAY, 0)
+            awal.set(Calendar.MINUTE, 0)
+            awal.set(Calendar.SECOND, 0)
+            awal.set(Calendar.MILLISECOND, 0)
+            val akhir = awal.clone() as Calendar
+            akhir.add(Calendar.MONTH, 1)
+
+            labelBulan.add(formatBulan.format(awal.time))
+            namaBulan.add(formatBulanPanjang.format(awal.time))
+            jumlahPerBulan.add(anggotaResmi.count { a ->
+                val diterima = if (a.tanggalVerifikasi > 0) a.tanggalVerifikasi else a.createdAt
+                diterima >= awal.timeInMillis && diterima < akhir.timeInMillis
+            })
         }
-        val jumlahPerBulan = akhirBulan.map { batas ->
-            anggotaResmi.count { a ->
-                val bergabung = if (a.tanggalVerifikasi > 0) a.tanggalVerifikasi else a.createdAt
-                bergabung <= batas
-            }
-        }
+
         val maksimum = (jumlahPerBulan.maxOrNull() ?: 0).coerceAtLeast(1)
-        val tinggiMaks = dp(84)
+        val tinggiMaks = dp(104)
+        val fontTebal = ResourcesCompat.getFont(requireContext(), R.font.poppins_bold)
+        val fontBiasa = ResourcesCompat.getFont(requireContext(), R.font.poppins_regular)
 
         jumlahPerBulan.forEachIndexed { i, jumlah ->
+            val bulanIni = i == jumlahBulan - 1
+
+            // Satu kolom = angka + batang
+            val kolom = LinearLayout(requireContext())
+            kolom.orientation = LinearLayout.VERTICAL
+            kolom.gravity = Gravity.BOTTOM or Gravity.CENTER_HORIZONTAL
+            kolom.layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f)
+            kolom.contentDescription = "${namaBulan[i]}: $jumlah anggota baru"
+
+            val angka = TextView(requireContext())
+            angka.text = jumlah.toString()
+            angka.textSize = 11f
+            angka.typeface = fontTebal
+            angka.setTextColor(warna(if (bulanIni) R.color.oranye_tandan else R.color.teks_utama))
+            kolom.addView(angka)
+
             val batang = View(requireContext())
-            val tinggi = if (jumlah == 0) dp(4) else (tinggiMaks * jumlah / maksimum).coerceAtLeast(dp(6))
-            val params = LinearLayout.LayoutParams(0, tinggi, 1f)
-            params.marginStart = dp(3)
-            params.marginEnd = dp(3)
+            val tinggi = if (jumlah == 0) dp(3) else (tinggiMaks * jumlah / maksimum).coerceAtLeast(dp(8))
+            val params = LinearLayout.LayoutParams(dp(26), tinggi)
+            params.topMargin = dp(4)
             batang.layoutParams = params
-            batang.setBackgroundResource(if (i == 11) R.drawable.bg_bar_oranye else R.drawable.bg_bar_hijau)
-            batang.contentDescription = "${labelBulan[i]}: $jumlah anggota"
-            wadah.addView(batang)
+            batang.setBackgroundResource(if (bulanIni) R.drawable.bg_bar_oranye else R.drawable.bg_bar_hijau)
+            if (jumlah == 0) batang.alpha = 0.3f
+            kolom.addView(batang)
+            wadah.addView(kolom)
 
             val label = TextView(requireContext())
             label.layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
             label.gravity = Gravity.CENTER
-            label.text = if (i % 2 == 1) labelBulan[i] else ""
-            label.textSize = 9f
-            label.typeface = ResourcesCompat.getFont(requireContext(), R.font.poppins_regular)
-            label.setTextColor(ContextCompat.getColor(requireContext(), R.color.teks_muted))
+            label.text = labelBulan[i]
+            label.textSize = 10f
+            label.typeface = if (bulanIni) fontTebal else fontBiasa
+            label.setTextColor(warna(if (bulanIni) R.color.oranye_tandan else R.color.teks_muted))
             wadahLabel.addView(label)
+        }
+
+        // Ringkasan di bawah grafik
+        val totalBaru = jumlahPerBulan.sum()
+        binding.txtRingkasGrafik.text = if (totalBaru == 0) {
+            "Belum ada anggota baru dalam 6 bulan terakhir."
+        } else {
+            val tertinggi = jumlahPerBulan.indexOf(jumlahPerBulan.max())
+            val rataRata = String.format(Locale.forLanguageTag("id-ID"), "%.1f", totalBaru / jumlahBulan.toFloat())
+            "Total $totalBaru anggota baru dalam 6 bulan (rata-rata $rataRata/bulan). " +
+                "Terbanyak pada ${namaBulan[tertinggi]} (${jumlahPerBulan[tertinggi]} anggota)."
         }
     }
 

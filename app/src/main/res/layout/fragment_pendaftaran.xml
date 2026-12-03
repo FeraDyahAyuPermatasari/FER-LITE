@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- [MATERI P7 - FRAGMENT] A2 · Pendaftaran Anggota (menu Daftar)
-     Daftar pengajuan calon anggota dari Room + pencarian + filter status. -->
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- [MATERI P7 - FRAGMENT] A2 · Pendaftaran Anggota (menu Daftar): daftar pengajuan dari Room + pencarian + filter status -->
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
@@ -9,108 +8,112 @@
     android:background="@color/latar"
     tools:context=".sikuda.anggota.pendaftaran.PendaftaranFragment">
 
-    <include
-        android:id="@+id/header"
-        layout="@layout/view_header"
-        android:layout_width="0dp"
+    <!-- [MATERI P5 - COORDINATORLAYOUT & APPBARLAYOUT] header ikut tergulung saat daftar di-scroll,
+         filter tetap menempel di atas -->
+    <com.google.android.material.appbar.AppBarLayout
+        android:id="@+id/appBar"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        android:background="@color/latar"
+        app:elevation="0dp">
 
-    <!-- [MATERI P10 - CHIP & CHIPGROUP] filter status pengajuan -->
-    <HorizontalScrollView
-        android:id="@+id/scrollChip"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="10dp"
-        android:clipToPadding="false"
-        android:paddingHorizontal="20dp"
-        android:scrollbars="none"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/header">
-
-        <com.google.android.material.chip.ChipGroup
-            android:id="@+id/chipGroupStatus"
-            android:layout_width="wrap_content"
+        <include
+            android:id="@+id/header"
+            layout="@layout/view_header"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            app:checkedChip="@id/chipSemua"
-            app:selectionRequired="true"
-            app:singleLine="true"
-            app:singleSelection="true">
+            app:layout_scrollFlags="scroll|enterAlways" />
 
-            <com.google.android.material.chip.Chip
-                android:id="@+id/chipSemua"
-                style="@style/Widget.Sikuda.Chip"
+        <HorizontalScrollView
+            android:id="@+id/scrollChip"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingVertical="8dp"
+            android:clipToPadding="false"
+            android:paddingHorizontal="20dp"
+            android:scrollbars="none">
+        
+            <com.google.android.material.chip.ChipGroup
+                android:id="@+id/chipGroupStatus"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Semua" />
+                app:checkedChip="@id/chipSemua"
+                app:selectionRequired="true"
+                app:singleLine="true"
+                app:singleSelection="true">
+        
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipSemua"
+                    style="@style/Widget.Sikuda.Chip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Semua" />
+        
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipMenunggu"
+                    style="@style/Widget.Sikuda.Chip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Menunggu" />
+        
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipDiterima"
+                    style="@style/Widget.Sikuda.Chip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Diterima" />
+        
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipDitolak"
+                    style="@style/Widget.Sikuda.Chip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Ditolak" />
+            </com.google.android.material.chip.ChipGroup>
+        </HorizontalScrollView>
 
-            <com.google.android.material.chip.Chip
-                android:id="@+id/chipMenunggu"
-                style="@style/Widget.Sikuda.Chip"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Menunggu" />
+    </com.google.android.material.appbar.AppBarLayout>
 
-            <com.google.android.material.chip.Chip
-                android:id="@+id/chipDiterima"
-                style="@style/Widget.Sikuda.Chip"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Diterima" />
+    <!-- [MATERI P11 - RECYCLERVIEW] -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior">
 
-            <com.google.android.material.chip.Chip
-                android:id="@+id/chipDitolak"
-                style="@style/Widget.Sikuda.Chip"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Ditolak" />
-        </com.google.android.material.chip.ChipGroup>
-    </HorizontalScrollView>
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvPendaftaran"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:paddingHorizontal="20dp"
+            android:paddingBottom="96dp"
+            android:scrollbars="vertical" />
 
-    <!-- [MATERI P11 - RECYCLERVIEW] daftar pengajuan -->
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/rvPendaftaran"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:clipToPadding="false"
-        android:paddingHorizontal="20dp"
-        android:paddingBottom="90dp"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/scrollChip" />
-
-    <TextView
-        android:id="@+id/txtKosong"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginHorizontal="32dp"
-        android:layout_marginTop="40dp"
-        android:fontFamily="@font/poppins_regular"
-        android:gravity="center"
-        android:text="Belum ada pengajuan.\nTekan tombol Daftar Anggota untuk menambahkan calon anggota."
-        android:textColor="@color/teks_muted"
-        android:textSize="13sp"
-        android:visibility="gone"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/scrollChip" />
+        <TextView
+            android:id="@+id/txtKosong"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="32dp"
+            android:layout_marginTop="40dp"
+            android:fontFamily="@font/poppins_regular"
+            android:gravity="center"
+            android:text="Belum ada pengajuan.\nTekan tombol Daftar Anggota untuk menambahkan calon anggota."
+            android:textColor="@color/teks_muted"
+            android:textSize="13sp"
+            android:visibility="gone" />
+    </FrameLayout>
 
     <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
         android:id="@+id/fabDaftar"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_margin="16dp"
+        android:layout_gravity="bottom|end"
         android:fontFamily="@font/poppins_medium"
         android:text="Daftar Anggota"
         android:textAllCaps="false"
         android:textColor="@color/putih"
         app:backgroundTint="@color/oranye_tandan"
         app:icon="@drawable/ic_plus"
-        app:iconTint="@color/putih"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
-</androidx.constraintlayout.widget.ConstraintLayout>
+        app:iconTint="@color/putih" />
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

@@ -140,6 +140,17 @@
             android:exported="false"
             android:theme="@style/Theme.Sikuda"
             android:windowSoftInputMode="adjustResize" />
+        <!-- [MATERI P10 - LISTVIEW] Bantuan / panduan penggunaan -->
+        <activity
+            android:name=".sikuda.anggota.pengaturan.BantuanActivity"
+            android:exported="false"
+            android:theme="@style/Theme.Sikuda" />
+
+        <!-- [MATERI P11 - VIEWPAGER2 & DOTSINDICATOR] Onboarding sebelum Login -->
+        <activity
+            android:name=".sikuda.auth.onboarding.OnboardingActivity"
+            android:exported="false"
+            android:theme="@style/Theme.Sikuda" />
     </application>
 
 </manifest>

@@ -28,6 +28,7 @@ class FormSimpananActivity : AppCompatActivity() {
         const val EXTRA_SIMPANAN_ID = "simpananId"
     }
 
+    // [MATERI P3 - VIEWBINDING] akses komponen layout tanpa findViewById
     private lateinit var binding: ActivityFormSimpananBinding
     private lateinit var db: AppDatabase
 

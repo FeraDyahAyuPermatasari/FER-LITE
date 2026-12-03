@@ -19,6 +19,7 @@ class VerifikasiAdapter(
     private val onTolak: (AnggotaEntity) -> Unit
 ) : RecyclerView.Adapter<VerifikasiAdapter.VerifikasiViewHolder>() {
 
+    // [MATERI P3 - VIEWBINDING] akses view item tanpa findViewById
     inner class VerifikasiViewHolder(val binding: ItemVerifikasiBinding) :
         RecyclerView.ViewHolder(binding.root)
 

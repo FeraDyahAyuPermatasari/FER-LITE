@@ -13,6 +13,7 @@ class SaldoAdapter(
     private val onItemClick: (SaldoModel) -> Unit
 ) : RecyclerView.Adapter<SaldoAdapter.SaldoViewHolder>() {
 
+    // [MATERI P3 - VIEWBINDING] akses view item tanpa findViewById
     inner class SaldoViewHolder(val binding: ItemSaldoSimpananBinding) :
         RecyclerView.ViewHolder(binding.root)
 

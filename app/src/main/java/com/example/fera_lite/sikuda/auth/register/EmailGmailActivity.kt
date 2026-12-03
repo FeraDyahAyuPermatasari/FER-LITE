@@ -8,6 +8,7 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder
 
 // [QUIZ P8 - SOAL 1] Input dan validasi email Gmail.
 class EmailGmailActivity : AppCompatActivity() {
+    // [MATERI P3 - VIEWBINDING] akses komponen layout tanpa findViewById
     private lateinit var binding: ActivityEmailGmailBinding
 
     override fun onCreate(savedInstanceState: Bundle?) {

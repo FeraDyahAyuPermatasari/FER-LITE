@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- [MATERI P11 - ONBOARD SCREEN] isi satu halaman pengenalan (ikon, judul, deskripsi) -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:gravity="bottom"
+    android:orientation="vertical"
+    android:paddingHorizontal="28dp"
+    android:paddingBottom="24dp">
+
+    <FrameLayout
+        android:layout_width="84dp"
+        android:layout_height="84dp"
+        android:background="@drawable/bg_tombol_kaca">
+
+        <ImageView
+            android:id="@+id/imgIkon"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_gravity="center"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_user_plus"
+            app:tint="@color/putih" />
+    </FrameLayout>
+
+    <TextView
+        android:id="@+id/txtLangkah"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:background="@drawable/bg_tombol_oranye"
+        android:fontFamily="@font/poppins_medium"
+        android:paddingHorizontal="12dp"
+        android:paddingVertical="4dp"
+        android:textColor="@color/putih"
+        android:textSize="11sp"
+        tools:text="Langkah 1 dari 3" />
+
+    <TextView
+        android:id="@+id/txtJudul"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:fontFamily="@font/poppins_bold"
+        android:textColor="@color/putih"
+        android:textSize="26sp"
+        tools:text="Daftarkan calon anggota" />
+
+    <TextView
+        android:id="@+id/txtDeskripsi"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:fontFamily="@font/poppins_regular"
+        android:lineSpacingExtra="3dp"
+        android:textColor="@color/putih_80"
+        android:textSize="14sp"
+        tools:text="Deskripsi halaman" />
+</LinearLayout>

@@ -10,6 +10,7 @@ import com.example.fera_lite.sikuda.auth.login.LoginActivity
 
 class LayananActivity : AppCompatActivity() {
 
+    // [MATERI P3 - VIEWBINDING] akses komponen layout tanpa findViewById
     private lateinit var binding: ActivityLayananBinding
 
     override fun onCreate(savedInstanceState: Bundle?) {

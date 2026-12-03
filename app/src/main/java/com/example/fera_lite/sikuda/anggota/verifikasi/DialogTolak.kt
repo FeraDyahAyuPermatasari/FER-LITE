@@ -12,6 +12,7 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder
 object DialogTolak {
 
     fun tampilkan(context: Context, namaPemohon: String, onSimpan: (String) -> Unit) {
+        // [MATERI P3 - VIEWBINDING] akses view item tanpa findViewById
         val binding = DialogAlasanTolakBinding.inflate(LayoutInflater.from(context))
 
         val dialog = MaterialAlertDialogBuilder(context)

@@ -15,6 +15,7 @@ class AktivitasAdapter(
     private val aktivitasList: List<AktivitasEntity>
 ) : RecyclerView.Adapter<AktivitasAdapter.AktivitasViewHolder>() {
 
+    // [MATERI P3 - VIEWBINDING] akses view item tanpa findViewById
     inner class AktivitasViewHolder(val binding: ItemAktivitasBinding) :
         RecyclerView.ViewHolder(binding.root)
 

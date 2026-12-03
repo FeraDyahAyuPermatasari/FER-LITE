@@ -29,6 +29,7 @@ class VerifikasiTabFragment : Fragment() {
         }
     }
 
+    // [MATERI P3 - VIEWBINDING] akses komponen layout tanpa findViewById
     private var _binding: FragmentVerifikasiTabBinding? = null
     private val binding get() = _binding!!
 
